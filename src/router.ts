@@ -1,7 +1,8 @@
 import { useEffect, useState } from 'react';
 
-// Small hash router: pages live at #/services, #/faq and so on. Hash URLs work
-// on any static host without server rewrite rules.
+// Small History API router: pages live at /services, /faq and so on, with no
+// "#" in the address. The host has to answer those paths with index.html; the
+// rules for that are in public/_redirects, public/.htaccess and vercel.json.
 export const PAGES = [
   { id: 'home', path: '', label: 'Home', title: 'Medical Billing & Revenue Cycle Management' },
   { id: 'services', path: 'services', label: 'Services', title: 'Services' },
@@ -15,10 +16,12 @@ export const PAGES = [
 
 export type PageId = (typeof PAGES)[number]['id'];
 
-// Links from the old single-page layout still land on the right page.
+// '' when the site is served from the domain root, '/sub' when Vite's `base`
+// puts it in a sub-folder.
+const BASE = import.meta.env.BASE_URL.replace(/\/+$/, '');
+
+// Names from the old single-page layout still land on the right page.
 const LEGACY: Record<string, PageId> = {
-  services: 'services',
-  specialties: 'specialties',
   workflow: 'process',
   faqs: 'faq',
   testimonials: 'home',
@@ -26,29 +29,82 @@ const LEGACY: Record<string, PageId> = {
 
 export const pageHref = (id: PageId): string => {
   const page = PAGES.find((p) => p.id === id);
-  return `#/${page ? page.path : ''}`;
+  return `${BASE}/${page ? page.path : ''}`;
 };
 
-const parse = (hash: string): PageId => {
-  const raw = hash.replace(/^#\/?/, '').split(/[/?]/)[0].toLowerCase();
-  if (!raw) return 'home';
-  const match = PAGES.find((p) => p.path === raw);
-  if (match) return match.id;
-  if (raw.startsWith('service-')) return 'services';
-  return LEGACY[raw] ?? 'home';
+const slugOf = (pathname: string): string => {
+  const rest = BASE && pathname.startsWith(BASE) ? pathname.slice(BASE.length) : pathname;
+  return rest.replace(/^\/+|\/+$/g, '').toLowerCase();
 };
+
+// The page a path points at, or null when it is not one of ours.
+const matchPath = (pathname: string): PageId | null => {
+  const slug = slugOf(pathname);
+  if (!slug) return 'home';
+  const match = PAGES.find((p) => p.path === slug);
+  return match ? match.id : null;
+};
+
+const fromSlug = (slug: string): PageId => {
+  const first = slug.split(/[/?]/)[0];
+  if (!first) return 'home';
+  const match = PAGES.find((p) => p.path === first);
+  if (match) return match.id;
+  if (first.startsWith('service-')) return 'services';
+  return LEGACY[first] ?? 'home';
+};
+
+// Reads the address once on load. Old "#/services" links, trailing slashes and
+// unknown paths are rewritten in place to the clean address.
+const readLocation = (): PageId => {
+  const { pathname, hash, search } = window.location;
+  const oldHash = hash.replace(/^#\/?/, '').toLowerCase();
+  const id = oldHash && matchPath(pathname) === 'home' ? fromSlug(oldHash) : fromSlug(slugOf(pathname));
+  const clean = pageHref(id);
+  if (pathname !== clean || hash) window.history.replaceState(null, '', clean + search);
+  return id;
+};
+
+const listeners = new Set<() => void>();
 
 export const navigate = (id: PageId) => {
-  window.location.hash = pageHref(id);
+  const href = pageHref(id);
+  if (window.location.pathname === href) {
+    window.scrollTo(0, 0);
+    return;
+  }
+  window.history.pushState(null, '', href);
+  listeners.forEach((fn) => fn());
+};
+
+// Plain <a href="/services"> links stay real links (open in new tab, copy
+// address, work without JS routing) but a normal click swaps the page in place.
+const onLinkClick = (e: MouseEvent) => {
+  if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  const link = e.target instanceof Element ? e.target.closest('a') : null;
+  if (!(link instanceof HTMLAnchorElement)) return;
+  if ((link.target && link.target !== '_self') || link.hasAttribute('download')) return;
+  const url = new URL(link.href, window.location.href);
+  if (url.origin !== window.location.origin || url.hash) return;
+  const id = matchPath(url.pathname);
+  if (!id) return;
+  e.preventDefault();
+  navigate(id);
 };
 
 export const usePage = (): PageId => {
-  const [page, setPage] = useState<PageId>(() => parse(window.location.hash));
+  const [page, setPage] = useState<PageId>(readLocation);
 
   useEffect(() => {
-    const onChange = () => setPage(parse(window.location.hash));
-    window.addEventListener('hashchange', onChange);
-    return () => window.removeEventListener('hashchange', onChange);
+    const sync = () => setPage(matchPath(window.location.pathname) ?? 'home');
+    listeners.add(sync);
+    window.addEventListener('popstate', sync);
+    document.addEventListener('click', onLinkClick);
+    return () => {
+      listeners.delete(sync);
+      window.removeEventListener('popstate', sync);
+      document.removeEventListener('click', onLinkClick);
+    };
   }, []);
 
   useEffect(() => {

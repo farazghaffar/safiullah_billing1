@@ -10,6 +10,7 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { COMPANY_INFO, SERVICES, SPECIALTIES } from '../data/billingData';
+import { pageHref } from '../router';
 import { LogoMark } from './Logo';
 
 interface FooterProps {
@@ -128,7 +129,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAuditModal }) => {
               {SERVICES.slice(0, 6).map((service) => (
                 <li key={service.id}>
                   <a 
-                    href="#/services"
+                    href={pageHref('services')}
                     className="hover:text-azure-300 transition-colors"
                   >
                     {service.title}
@@ -137,7 +138,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAuditModal }) => {
               ))}
               <li>
                 <a 
-                  href="#/services" 
+                  href={pageHref('services')} 
                   className="text-azure-400 font-bold hover:text-azure-300 transition-colors inline-flex items-center gap-1 pt-1"
                 >
                   <span>View All 10 Services</span>
@@ -156,7 +157,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAuditModal }) => {
               {SPECIALTIES.slice(0, 6).map((spec) => (
                 <li key={spec.id}>
                   <a 
-                    href="#/specialties"
+                    href={pageHref('specialties')}
                     className="hover:text-azure-300 transition-colors truncate block"
                   >
                     {spec.name}
@@ -165,7 +166,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAuditModal }) => {
               ))}
               <li>
                 <a 
-                  href="#/specialties" 
+                  href={pageHref('specialties')} 
                   className="text-azure-400 font-bold hover:text-azure-300 transition-colors inline-flex items-center gap-1 pt-1"
                 >
                   <span>All 22 Fields</span>
@@ -193,7 +194,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAuditModal }) => {
             </button>
 
             <a
-              href="#/roi-calculator"
+              href={pageHref('roi-calculator')}
               className="w-full py-2 rounded-2xl bg-white/10 hover:bg-white/15 text-white font-bold text-xs transition-colors flex items-center justify-center border border-white/10"
             >
               <span>Launch ROI Calculator</span>
@@ -209,11 +210,11 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAuditModal }) => {
           </div>
 
           <div className="flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-[11px]">
-            <a href="#/" className="hover:text-slate-200 transition-colors">Terms &amp; Conditions</a>
+            <a href={pageHref('home')} className="hover:text-slate-200 transition-colors">Terms &amp; Conditions</a>
             <span className="text-slate-600">•</span>
-            <a href="#/" className="hover:text-slate-200 transition-colors">Privacy Policy</a>
+            <a href={pageHref('home')} className="hover:text-slate-200 transition-colors">Privacy Policy</a>
             <span className="text-slate-600">•</span>
-            <a href="#/" className="hover:text-slate-200 transition-colors">Notice of Privacy Practices (HIPAA)</a>
+            <a href={pageHref('home')} className="hover:text-slate-200 transition-colors">Notice of Privacy Practices (HIPAA)</a>
           </div>
         </div>
 

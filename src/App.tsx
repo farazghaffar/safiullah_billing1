@@ -68,7 +68,7 @@ export const App: React.FC = () => {
     <div className="min-h-screen flex flex-col">
       <Navbar page={page} onOpenAuditModal={() => openAudit()} />
 
-      <main className="flex-1 pt-16">
+      <main className="flex-1">
         {page === 'home' && (
           <>
             <Hero onOpenAuditModal={() => openAudit()} />

@@ -36,7 +36,7 @@ export const CtaBand: React.FC<CtaBandProps> = ({ onOpenAuditModal }) => {
             <button
               type="button"
               onClick={onOpenAuditModal}
-              className="px-5 py-3 rounded-xl bg-white text-navy-900 hover:bg-azure-50 font-semibold text-sm flex items-center justify-center gap-2 transition-colors active:translate-y-px"
+              className="px-5 py-3 rounded-xl btn-accent font-semibold text-sm flex items-center justify-center gap-2"
             >
               <span>Request free audit</span>
               <ArrowRight className="w-4 h-4" />
@@ -45,7 +45,7 @@ export const CtaBand: React.FC<CtaBandProps> = ({ onOpenAuditModal }) => {
               href={`tel:${COMPANY_INFO.phone.replace(/[^0-9+]/g, '')}`}
               className="px-5 py-3 rounded-xl border border-white/35 hover:bg-white/10 font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
             >
-              <Phone className="w-4 h-4" />
+              <Phone className="w-4 h-4 text-sun-300" />
               <span>{COMPANY_INFO.phoneDisplay}</span>
             </a>
           </div>

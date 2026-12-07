@@ -120,10 +120,10 @@ export const PillarsSection: React.FC<PillarsSectionProps> = ({ onOpenAuditModal
           <button
             type="button"
             onClick={onOpenAuditModal}
-            className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 text-xs font-semibold text-azure-600 hover:text-azure-700 spatial-pill px-4 py-2 rounded-full transition-colors"
+            className="inline-flex items-center gap-2 max-w-full text-left text-xs font-semibold text-azure-600 hover:text-azure-700 spatial-pill px-4 py-2 rounded-2xl sm:rounded-full transition-colors"
           >
             <span>See how EHCS outperforms conventional in-house billing teams</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            <ArrowRight className="w-3.5 h-3.5 shrink-0" />
           </button>
         </div>
 

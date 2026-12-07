@@ -66,7 +66,7 @@ export const TestimonialsSection: React.FC = () => {
                 </div>
                 <div className="flex items-center gap-0.5 ml-1">
                   {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
+                    <Star key={i} className="w-3.5 h-3.5 fill-sun-400 text-sun-400" />
                   ))}
                 </div>
               </div>

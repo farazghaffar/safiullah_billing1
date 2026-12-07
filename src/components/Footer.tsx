@@ -1,6 +1,5 @@
 import React from 'react';
 import { 
-  Activity, 
   Phone, 
   Mail, 
   MapPin, 
@@ -11,6 +10,7 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { COMPANY_INFO, SERVICES, SPECIALTIES } from '../data/billingData';
+import { LogoMark } from './Logo';
 
 interface FooterProps {
   onOpenAuditModal: () => void;
@@ -49,7 +49,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAuditModal }) => {
             </div>
 
             <div className="flex items-center justify-center md:justify-start gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-amber-400">
+              <div className="w-9 h-9 rounded-xl bg-white/10 flex items-center justify-center text-sun-300">
                 <Award className="w-5 h-5 shrink-0" />
               </div>
               <div>
@@ -77,15 +77,10 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAuditModal }) => {
           <div className="lg:col-span-4 flex flex-col justify-between">
             <div>
               <div className="flex items-center gap-2.5 mb-3">
-                <div className="w-8 h-8 rounded-xl bg-azure-600 p-0.5 flex items-center justify-center">
-                  <div className="w-full h-full bg-navy/90 rounded-[10px] flex items-center justify-center text-white">
-                    <Activity className="w-4 h-4 text-azure-400" />
-                  </div>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="font-bold text-white text-base tracking-tight leading-none">EHCS</span>
-                  <span className="text-slate-500 font-light select-none">|</span>
-                  <span className="text-xs font-semibold text-slate-300 whitespace-nowrap leading-none">Elite Health Care Services</span>
+                <LogoMark className="w-10 h-10 shrink-0" onDark />
+                <div className="flex flex-col leading-none">
+                  <span className="font-display font-semibold text-white text-[17px] tracking-tight">{COMPANY_INFO.name}</span>
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-sun-300 mt-1">{COMPANY_INFO.acronym} &middot; Medical Billing</span>
                 </div>
               </div>
 
@@ -126,7 +121,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAuditModal }) => {
 
           {/* Core Services */}
           <div className="lg:col-span-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-azure-400 mb-3">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-sun-300 mb-3">
               Core RCM Solutions
             </h4>
             <ul className="space-y-1.5 text-xs text-slate-300">
@@ -154,7 +149,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAuditModal }) => {
 
           {/* Specialties */}
           <div className="lg:col-span-2">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-azure-400 mb-3">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-sun-300 mb-3">
               Specialties
             </h4>
             <ul className="space-y-1.5 text-xs text-slate-300">
@@ -182,7 +177,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAuditModal }) => {
 
           {/* Quick Actions */}
           <div className="lg:col-span-3">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-azure-400 mb-3">
+            <h4 className="text-xs font-semibold uppercase tracking-wider text-sun-300 mb-3">
               Schedule Assessment
             </h4>
             <p className="text-xs text-slate-300 leading-relaxed mb-3">
@@ -192,7 +187,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAuditModal }) => {
             <button
               type="button"
               onClick={onOpenAuditModal}
-              className="w-full py-2.5 rounded-2xl btn-primary text-white font-bold text-xs transition-colors flex items-center justify-center gap-1.5 mb-2 active:translate-y-px"
+              className="w-full py-2.5 rounded-xl btn-accent font-semibold text-xs flex items-center justify-center gap-1.5 mb-2"
             >
               <span>Free Practice Revenue Audit</span>
             </button>

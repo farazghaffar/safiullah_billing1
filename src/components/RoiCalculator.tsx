@@ -191,7 +191,7 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ onOpenAuditModalWi
             <div>
               <div className="flex items-center justify-between pb-4 border-b border-white/10 mb-5">
                 <div>
-                  <span className="text-[11px] font-bold uppercase tracking-wider text-azure-300">
+                  <span className="text-[11px] font-semibold uppercase tracking-wider text-sun-300">
                     EHCS Financial Impact Model
                   </span>
                   <h3 className="text-base font-bold text-white">Projected Practice Gains</h3>
@@ -257,7 +257,7 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ onOpenAuditModalWi
             <button
               type="button"
               onClick={handleClaimAudit}
-              className="w-full py-3 rounded-xl bg-azure-500 hover:bg-azure-400 text-white font-bold text-xs sm:text-sm transition-colors flex items-center justify-center gap-1.5 active:translate-y-px"
+              className="w-full py-3 rounded-xl btn-accent font-semibold text-sm flex items-center justify-center gap-1.5"
             >
               <span>Claim Your Detailed Practice Audit</span>
               <ArrowRight className="w-3.5 h-3.5" />

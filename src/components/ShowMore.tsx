@@ -1,4 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { useAutoAnimate } from '@formkit/auto-animate/react';
 import { isLiteDevice } from '../lib/motion';
 import { ChevronDown, ChevronUp } from './icons';
@@ -46,10 +47,11 @@ export const useShowMore = <T,>(items: T[], limit: number) => {
   return { shown, expanded, setExpanded, hidden: Math.max(0, items.length - limit) };
 };
 
-// Cards slide and fade as the list grows or shrinks. Low-end devices skip the
-// animation and the list simply changes.
+// New cards fade in when the list grows. Collapsing is instant: the library's
+// removal animation moves the page scroll on its own, which threw the reader
+// to the top of the page. Low-end devices skip the animation altogether.
 export const useGridMotion = <T extends HTMLElement>() => {
-  const [ref, setEnabled] = useAutoAnimate<T>({ duration: 260 });
+  const [ref, setEnabled] = useAutoAnimate<T>({ duration: 260, animations: { remove: false } });
 
   useEffect(() => {
     if (isLiteDevice()) setEnabled(false);
@@ -63,27 +65,52 @@ interface ShowMoreButtonProps {
   hidden: number;
   noun: string;
   onToggle: () => void;
-  /** Scrolled back into view on collapse so the reader is not left below the list. */
+  /** Top of the list. Kept visible on collapse when the short list fits on screen. */
   anchorRef?: React.RefObject<HTMLElement | null>;
 }
 
+// Height of the sticky header plus a little air.
+const HEADER_OFFSET = 96;
+
+const jumpTo = (top: number) => {
+  try {
+    window.scrollTo({ top, behavior: 'instant' });
+  } catch {
+    window.scrollTo(0, top);
+  }
+};
+
 export const ShowMoreButton: React.FC<ShowMoreButtonProps> = ({ expanded, hidden, noun, onToggle, anchorRef }) => {
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
+
   if (hidden <= 0) return null;
 
   const handleClick = () => {
-    if (expanded) {
-      const top = anchorRef?.current?.getBoundingClientRect().top ?? 0;
-      if (top < 0) {
-        window.scrollTo({ top: window.scrollY + top - 96, behavior: 'smooth' });
-      }
+    const button = buttonRef.current;
+    if (!expanded || !button) {
+      onToggle();
+      return;
     }
-    onToggle();
+
+    // Collapsing removes the cards above the button, so the page would jump
+    // and leave the reader somewhere further down. Shorten the list first,
+    // then put the page back in one step: the button stays under the pointer,
+    // or the whole short list is shown when it fits on screen.
+    const before = button.getBoundingClientRect().top;
+    flushSync(onToggle);
+    const after = button.getBoundingClientRect();
+    const listTop = anchorRef?.current?.getBoundingClientRect().top ?? after.top;
+    const keepButton = window.scrollY + after.top - before;
+    const showList = window.scrollY + listTop - HEADER_OFFSET;
+    const fits = after.bottom - listTop <= window.innerHeight - HEADER_OFFSET - 16;
+    jumpTo(Math.max(0, fits ? Math.min(keepButton, showList) : keepButton));
   };
 
   return (
     <div className="flex items-center gap-4 mt-5">
       <span className="h-px flex-1 bg-frost-300" aria-hidden="true" />
       <button
+        ref={buttonRef}
         type="button"
         onClick={handleClick}
         aria-expanded={expanded}

@@ -2,396 +2,343 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ==========================================================================
+   EHCS design system: flat clinical surfaces.
+   White cards, hairline borders, one soft shadow. No backdrop blur, no fixed
+   backgrounds and no always-running glow animations, so scrolling stays smooth
+   on low-end phones and laptops.
+   The legacy class names (spatial-*, clay-*, neu-glass-*) are kept as aliases
+   so every component picks up the new look.
+   ========================================================================== */
+
 @layer base {
   html {
     scroll-behavior: smooth;
+    scrollbar-gutter: stable;
+    -webkit-text-size-adjust: 100%;
   }
 
   body {
-    /* VisionOS Spatial canvas: soft clinical ambient space with volumetric illumination */
-    background-color: #EEF4F9;
-    background-image: 
-      radial-gradient(circle at 14% 10%, rgba(35, 139, 238, 0.18) 0%, transparent 45%),
-      radial-gradient(circle at 86% 15%, rgba(0, 208, 132, 0.14) 0%, transparent 45%),
-      radial-gradient(circle at 50% 35%, rgba(237, 246, 252, 0.92) 0%, transparent 55%),
-      radial-gradient(circle at 80% 62%, rgba(35, 139, 238, 0.13) 0%, transparent 50%),
-      radial-gradient(circle at 18% 80%, rgba(0, 208, 132, 0.11) 0%, transparent 50%),
-      radial-gradient(circle at 50% 95%, rgba(6, 27, 80, 0.08) 0%, transparent 60%);
-    background-attachment: fixed;
-    color: #1E293B;
-    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Plus Jakarta Sans", sans-serif;
+    background-color: #F6F8F9;
+    color: #24384A;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
   }
+
+  h1,
+  h2 {
+    font-family: theme('fontFamily.display');
+    letter-spacing: -0.015em;
+  }
+
+  /* Anchored sections must clear the fixed header. */
+  section[id],
+  [id^='service-'] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  :focus-visible {
+    outline: 2px solid theme('colors.azure.600');
+    outline-offset: 2px;
+  }
+
+  img {
+    -webkit-user-drag: none;
+  }
+}
+
+@layer components {
+  /* 1. Card */
+  .spatial-card,
+  .clay-card,
+  .neu-glass-card {
+    position: relative;
+    background: #FFFFFF;
+    border: 1px solid theme('colors.frost.300');
+    border-radius: 1.125rem;
+    box-shadow: theme('boxShadow.card');
+    transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  }
+
+  /* 2. Panel (calculator, forms, dialogs, banners) */
+  .spatial-stage,
+  .clay-stage,
+  .neu-glass-card-static {
+    position: relative;
+    background: #FFFFFF;
+    border: 1px solid theme('colors.frost.300');
+    border-radius: 1.125rem;
+    box-shadow: theme('boxShadow.panel');
+  }
+
+  /* 3. Recessed tray */
+  .spatial-inset,
+  .clay-inset,
+  .neu-glass-inset {
+    background: theme('colors.frost.100');
+    border: 1px solid theme('colors.frost.200');
+  }
+
+  /* 4. Pill / badge */
+  .spatial-pill,
+  .clay-pill,
+  .neu-glass-pill {
+    background: #FFFFFF;
+    border: 1px solid theme('colors.frost.300');
+  }
+
+  /* 5. Icon tile */
+  .spatial-icon,
+  .clay-icon,
+  .neu-glass-icon {
+    background: theme('colors.azure.50');
+    border: 1px solid theme('colors.azure.100');
+  }
+
+  /* 6. Secondary button */
+  .spatial-button,
+  .clay-button,
+  .neu-glass-button {
+    background: #FFFFFF;
+    border: 1px solid theme('colors.navy.200');
+    transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .spatial-button:hover,
+  .clay-button:hover,
+  .neu-glass-button:hover {
+    background: theme('colors.azure.50');
+    border-color: theme('colors.azure.300');
+  }
+  .spatial-button:active,
+  .clay-button:active,
+  .neu-glass-button:active {
+    transform: translateY(1px);
+  }
+
+  /* 7. Tints (must come after the surfaces above so they win) */
+  .clay-azure,
+  .spatial-azure {
+    background: theme('colors.azure.50');
+    border-color: theme('colors.azure.100');
+  }
+  .clay-mint,
+  .spatial-mint {
+    background: theme('colors.mint.50');
+    border-color: theme('colors.mint.100');
+  }
+  .clay-navy,
+  .spatial-navy {
+    background: theme('colors.navy.50');
+    border-color: theme('colors.navy.100');
+  }
+
+  /* 8. Header bar */
+  .spatial-nav,
+  .clay-nav,
+  .neu-glass-nav {
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid theme('colors.frost.300');
+    box-shadow: 0 6px 20px -14px rgba(14, 34, 53, 0.35);
+  }
+
+  /* 9. Dark surface */
+  .neu-glass-dark,
+  .spatial-dark {
+    background: theme('colors.navy.900');
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  /* 10. Inputs */
+  .neu-glass-input {
+    background: #FFFFFF;
+    border: 1px solid theme('colors.navy.200');
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  }
+  .neu-glass-input:hover {
+    border-color: theme('colors.navy.300');
+  }
+  .neu-glass-input:focus {
+    border-color: theme('colors.azure.600');
+    box-shadow: 0 0 0 3px rgba(31, 95, 142, 0.16);
+    outline: none;
+  }
+
+  /* 11. Primary button */
+  .btn-primary {
+    background: theme('colors.azure.600');
+    color: #FFFFFF;
+    transition: background-color 0.15s ease, transform 0.1s ease;
+  }
+  .btn-primary:hover {
+    background: theme('colors.azure.700');
+  }
+  .btn-primary:active {
+    transform: translateY(1px);
+  }
+}
+
+/* Card lift only where a real pointer exists: touch screens skip it. */
+@media (hover: hover) and (pointer: fine) {
+  .spatial-card:hover,
+  .clay-card:hover,
+  .neu-glass-card:hover {
+    border-color: theme('colors.azure.200');
+    box-shadow: theme('boxShadow.lift');
+    transform: translateY(-2px);
+  }
+}
+
+/* Range slider */
+input[type='range'] {
+  -webkit-appearance: none;
+  appearance: none;
+  background: theme('colors.navy.100');
+  height: 6px;
+  border-radius: 9999px;
+  outline: none;
+}
+input[type='range']::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: theme('colors.azure.600');
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(14, 34, 53, 0.35);
+  cursor: pointer;
+}
+input[type='range']::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: theme('colors.azure.600');
+  border: 3px solid #FFFFFF;
+  box-shadow: 0 1px 4px rgba(14, 34, 53, 0.35);
+  cursor: pointer;
+}
+input[type='range']:focus-visible::-webkit-slider-thumb {
+  box-shadow: 0 0 0 4px rgba(31, 95, 142, 0.25);
 }
 
 /* ==========================================================================
-   FLAGSHIP DESIGN SYSTEM: SPATIAL UI + CLAYMORPHISM + NEUMORPHISM + GLASS
-   - Spatial UI (VisionOS 3D z-depth, volumetric specular rim, suspended elevation)
-   - Claymorphism (3D pillowy extrusion, colored matching drop shadows, soft matte touch)
-   - Neumorphism (60% tactile dual light/dark shadows, debossed trays, sculpted insets)
-   - Glassmorphism (refractive frosted glass, 24-28px blur, specular highlight borders)
+   Motion. Everything below animates only opacity and transform, which the
+   browser runs on the compositor without repainting the page.
    ========================================================================== */
 
-/* 1. Spatial Clay Master Card (Standard Interactive Cards) */
-.spatial-card,
-.clay-card,
-.neu-glass-card {
-  position: relative;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(238, 246, 253, 0.72) 100%);
-  backdrop-filter: blur(26px) saturate(200%);
-  -webkit-backdrop-filter: blur(26px) saturate(200%);
-  border: 1.5px solid rgba(255, 255, 255, 0.92);
-  border-radius: 28px;
-  box-shadow:
-    0 3px 0px rgba(6, 27, 80, 0.04),
-    0 6px 0px rgba(6, 27, 80, 0.05),
-    0 12px 24px -4px rgba(6, 27, 80, 0.11),
-    -6px -6px 18px 0 rgba(255, 255, 255, 0.95),
-    inset 0 1.5px 2px 0 rgba(255, 255, 255, 1),
-    inset 0 -2px 4px 0 rgba(6, 27, 80, 0.04);
-  transition: all 0.26s cubic-bezier(0.16, 1, 0.3, 1);
-  transform: translateZ(0);
+/* Sections fade up once as they enter the viewport. */
+.reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.6s ease, transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.reveal.is-in {
+  opacity: 1;
+  transform: none;
 }
 
-.spatial-card:hover,
-.clay-card:hover,
-.neu-glass-card:hover {
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.96) 0%, rgba(242, 249, 255, 0.85) 100%);
-  border-color: rgba(255, 255, 255, 0.98);
-  box-shadow:
-    0 4px 0px rgba(6, 27, 80, 0.04),
-    0 8px 0px rgba(6, 27, 80, 0.06),
-    0 22px 40px -8px rgba(35, 139, 238, 0.20),
-    -8px -8px 24px 0 rgba(255, 255, 255, 1),
-    inset 0 2px 2px 0 rgba(255, 255, 255, 1),
-    inset 0 -2px 5px 0 rgba(35, 139, 238, 0.05);
-  transform: translateY(-5px) translateZ(8px);
+/* Hero: two physician photographs cross-fade with a slow push-in. */
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: bottom center;
+  transform-origin: bottom center;
+  animation: heroPhoto 16s ease-in-out infinite;
+}
+.hero-photo + .hero-photo {
+  animation-delay: -8s;
+}
+@keyframes heroPhoto {
+  0% { opacity: 1; transform: scale(1); }
+  44% { opacity: 1; }
+  50% { opacity: 0; transform: scale(1.035); }
+  94% { opacity: 0; transform: scale(1); }
+  100% { opacity: 1; transform: scale(1); }
 }
 
-/* 2. Azure Spatial Clay (Medical Azure focal card) */
-.clay-azure,
-.spatial-azure {
-  background: linear-gradient(145deg, rgba(240, 248, 255, 0.94) 0%, rgba(225, 241, 254, 0.82) 100%);
-  border-color: rgba(255, 255, 255, 0.96);
-  box-shadow:
-    0 3px 0px rgba(35, 139, 238, 0.06),
-    0 6px 0px rgba(35, 139, 238, 0.08),
-    0 14px 28px -4px rgba(35, 139, 238, 0.18),
-    -6px -6px 18px 0 rgba(255, 255, 255, 0.95),
-    inset 0 1.5px 2px 0 rgba(255, 255, 255, 1),
-    inset 0 -2px 4px 0 rgba(35, 139, 238, 0.07);
+/* Hero entrance */
+.hero-rise {
+  animation: heroRise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes heroRise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
 }
 
-.clay-azure:hover,
-.spatial-azure:hover {
-  box-shadow:
-    0 4px 0px rgba(35, 139, 238, 0.07),
-    0 8px 0px rgba(35, 139, 238, 0.10),
-    0 22px 42px -6px rgba(35, 139, 238, 0.26),
-    -8px -8px 24px 0 rgba(255, 255, 255, 1),
-    inset 0 2px 2px 0 rgba(255, 255, 255, 1),
-    inset 0 -2px 5px 0 rgba(35, 139, 238, 0.08);
+/* Chart line draws itself once. */
+.spark-line {
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  animation: sparkDraw 1.8s 0.5s ease-out forwards;
+}
+@keyframes sparkDraw {
+  to { stroke-dashoffset: 0; }
 }
 
-/* 3. Mint Spatial Clay (Financial clean rate & ROI metrics) */
-.clay-mint,
-.spatial-mint {
-  background: linear-gradient(145deg, rgba(238, 251, 246, 0.94) 0%, rgba(217, 245, 234, 0.82) 100%);
-  border-color: rgba(255, 255, 255, 0.96);
-  box-shadow:
-    0 3px 0px rgba(0, 208, 132, 0.06),
-    0 6px 0px rgba(0, 208, 132, 0.08),
-    0 14px 28px -4px rgba(0, 208, 132, 0.18),
-    -6px -6px 18px 0 rgba(255, 255, 255, 0.95),
-    inset 0 1.5px 2px 0 rgba(255, 255, 255, 1),
-    inset 0 -2px 4px 0 rgba(0, 208, 132, 0.07);
+/* Dialogs */
+.modal-backdrop {
+  animation: modalFade 0.18s ease-out both;
+}
+.modal-panel {
+  animation: modalRise 0.24s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes modalFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes modalRise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
 }
 
-.clay-mint:hover,
-.spatial-mint:hover {
-  box-shadow:
-    0 4px 0px rgba(0, 208, 132, 0.07),
-    0 8px 0px rgba(0, 208, 132, 0.10),
-    0 22px 42px -6px rgba(0, 208, 132, 0.26),
-    -8px -8px 24px 0 rgba(255, 255, 255, 1),
-    inset 0 2px 2px 0 rgba(255, 255, 255, 1),
-    inset 0 -2px 5px 0 rgba(0, 208, 132, 0.08);
+/* Testimonial swap */
+.quote-in {
+  animation: modalRise 0.35s ease-out both;
 }
 
-/* 4. Navy Spatial Clay */
-.clay-navy,
-.spatial-navy {
-  background: linear-gradient(145deg, rgba(240, 244, 251, 0.94) 0%, rgba(226, 233, 244, 0.84) 100%);
-  border-color: rgba(255, 255, 255, 0.96);
-  box-shadow:
-    0 3px 0px rgba(6, 27, 80, 0.06),
-    0 6px 0px rgba(6, 27, 80, 0.08),
-    0 14px 28px -4px rgba(6, 27, 80, 0.15),
-    -6px -6px 18px 0 rgba(255, 255, 255, 0.95),
-    inset 0 1.5px 2px 0 rgba(255, 255, 255, 1),
-    inset 0 -2px 4px 0 rgba(6, 27, 80, 0.06);
-}
-
-/* 5. Spatial Stage Card (Hero Stage, ROI Calculator, Form Containers) */
-.spatial-stage,
-.clay-stage,
-.neu-glass-card-static {
-  position: relative;
-  background: linear-gradient(145deg, rgba(255, 255, 255, 0.92) 0%, rgba(238, 246, 253, 0.80) 100%);
-  backdrop-filter: blur(28px) saturate(200%);
-  -webkit-backdrop-filter: blur(28px) saturate(200%);
-  border: 1.5px solid rgba(255, 255, 255, 0.96);
-  border-radius: 32px;
-  box-shadow:
-    0 4px 0px rgba(6, 27, 80, 0.04),
-    0 8px 0px rgba(6, 27, 80, 0.05),
-    0 12px 0px rgba(6, 27, 80, 0.03),
-    0 22px 48px -8px rgba(6, 27, 80, 0.14),
-    -8px -8px 24px 0 rgba(255, 255, 255, 0.98),
-    inset 0 2px 2px 0 rgba(255, 255, 255, 1),
-    inset 0 -2px 5px 0 rgba(6, 27, 80, 0.04);
-  transform: translateZ(0);
-}
-
-/* 6. Carved Sunken Inset Tray (Inputs, sparkline cavities, bullet containers) */
-.spatial-inset,
-.clay-inset,
-.neu-glass-inset {
-  background: linear-gradient(145deg, rgba(228, 238, 248, 0.72) 0%, rgba(214, 229, 244, 0.58) 100%);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.65);
-  box-shadow:
-    inset 3px 3px 8px 0 rgba(6, 27, 80, 0.09),
-    inset -3px -3px 8px 0 rgba(255, 255, 255, 0.95),
-    inset 0 1px 2px rgba(6, 27, 80, 0.04);
-}
-
-/* 7. Input Fields with Spatial Debossed Cavity */
-.neu-glass-input {
-  background: rgba(234, 243, 250, 0.76);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(203, 213, 225, 0.7);
-  box-shadow: 
-    inset 2.5px 2.5px 6px 0 rgba(6, 27, 80, 0.08),
-    inset -2.5px -2.5px 6px 0 rgba(255, 255, 255, 0.95);
-  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
-}
-.neu-glass-input:focus {
-  background: rgba(255, 255, 255, 0.98);
-  border-color: #238BEE;
-  box-shadow: 
-    0 0 0 3.5px rgba(35, 139, 238, 0.22),
-    0 4px 12px rgba(35, 139, 238, 0.12),
-    inset 1px 1px 3px 0 rgba(35, 139, 238, 0.1);
-  outline: none;
-}
-
-/* 8. VisionOS Spatial Floating Nav Dynamic Island */
-.spatial-nav,
-.clay-nav,
-.neu-glass-nav {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.92) 0%, rgba(240, 248, 255, 0.82) 100%);
-  backdrop-filter: blur(32px) saturate(220%);
-  -webkit-backdrop-filter: blur(32px) saturate(220%);
-  border: 1.5px solid rgba(255, 255, 255, 0.96);
-  box-shadow:
-    0 3px 0px rgba(6, 27, 80, 0.04),
-    0 8px 24px -4px rgba(6, 27, 80, 0.12),
-    -6px -6px 18px 0 rgba(255, 255, 255, 0.95),
-    inset 0 1.5px 2px 0 rgba(255, 255, 255, 1);
-  transform: translateZ(20px);
-}
-
-/* 9. Spatial Floating Pill & Badges */
-.spatial-pill,
-.clay-pill,
-.neu-glass-pill {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.96) 0%, rgba(240, 248, 255, 0.86) 100%);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1.5px solid rgba(255, 255, 255, 0.96);
-  box-shadow:
-    0 2px 0px rgba(6, 27, 80, 0.03),
-    0 4px 10px -1px rgba(6, 27, 80, 0.08),
-    -3px -3px 10px 0 rgba(255, 255, 255, 0.95),
-    inset 0 1px 1.5px 0 rgba(255, 255, 255, 1);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.spatial-pill:hover,
-.clay-pill:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    0 3px 0px rgba(6, 27, 80, 0.04),
-    0 6px 14px -1px rgba(35, 139, 238, 0.14),
-    -4px -4px 12px 0 rgba(255, 255, 255, 1),
-    inset 0 1.5px 2px 0 rgba(255, 255, 255, 1);
-}
-
-/* 10. Spatial 3D Volumetric Squircles (Icon Bases, Step Tokens) */
-.spatial-icon,
-.clay-icon,
-.neu-glass-icon {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.98) 0%, rgba(234, 244, 253, 0.85) 100%);
-  border: 1.5px solid rgba(255, 255, 255, 0.96);
-  box-shadow:
-    0 2px 0px rgba(6, 27, 80, 0.04),
-    0 4px 8px 0 rgba(6, 27, 80, 0.08),
-    -3px -3px 8px 0 rgba(255, 255, 255, 0.95),
-    inset 0 1px 1.5px 0 rgba(255, 255, 255, 1),
-    inset 0 -1.5px 3px 0 rgba(6, 27, 80, 0.05);
-  transition: all 0.22s ease;
-}
-
-/* 11. Spatial Tactile Clay Buttons */
-.spatial-button,
-.clay-button,
-.neu-glass-button {
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 248, 255, 0.85) 100%);
-  border: 1.5px solid rgba(255, 255, 255, 0.95);
-  box-shadow:
-    0 3px 0px rgba(6, 27, 80, 0.05),
-    0 6px 14px -2px rgba(6, 27, 80, 0.10),
-    -4px -4px 12px 0 rgba(255, 255, 255, 0.95),
-    inset 0 1px 1.5px 0 rgba(255, 255, 255, 1);
-  transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.spatial-button:hover,
-.clay-button:hover,
-.neu-glass-button:hover {
-  transform: translateY(-2px);
-  box-shadow:
-    0 4px 0px rgba(6, 27, 80, 0.06),
-    0 10px 22px -3px rgba(35, 139, 238, 0.18),
-    -5px -5px 16px 0 rgba(255, 255, 255, 1),
-    inset 0 1.5px 2px 0 rgba(255, 255, 255, 1);
-}
-
-.spatial-button:active,
-.clay-button:active,
-.neu-glass-button:active {
-  transform: translateY(1.5px);
-  box-shadow:
-    inset 2.5px 2.5px 6px 0 rgba(6, 27, 80, 0.12),
-    inset -2.5px -2.5px 6px 0 rgba(255, 255, 255, 0.92);
-}
-
-/* 12. VisionOS Midnight Dark Spatial Neumorphic Glass */
-.neu-glass-dark,
-.spatial-dark {
-  background: linear-gradient(155deg, rgba(6, 27, 80, 0.94) 0%, rgba(3, 15, 48, 0.97) 100%);
-  backdrop-filter: blur(30px) saturate(190%);
-  -webkit-backdrop-filter: blur(30px) saturate(190%);
-  border: 1px solid rgba(255, 255, 255, 0.20);
-  box-shadow:
-    0 4px 0px rgba(0, 0, 0, 0.2),
-    0 14px 34px -4px rgba(0, 0, 0, 0.50),
-    -6px -6px 20px 0 rgba(35, 139, 238, 0.14),
-    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.32),
-    inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.4);
-}
-
-/* 13. Spatial Range Slider with Recessed Track & Volumetric Thumb */
-input[type="range"] {
-  -webkit-appearance: none;
-  appearance: none;
-  background: rgba(220, 234, 246, 0.85);
-  height: 8px;
-  border-radius: 9999px;
-  outline: none;
-  box-shadow: 
-    inset 2px 2px 5px 0 rgba(6, 27, 80, 0.12),
-    inset -2px -2px 5px 0 rgba(255, 255, 255, 0.95);
-}
-input[type="range"]::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 24px;
-  height: 24px;
-  border-radius: 50%;
-  background: linear-gradient(145deg, #32a5ff, #1a74d2);
-  border: 1.5px solid rgba(255, 255, 255, 0.95);
-  box-shadow: 
-    0 2px 0px rgba(6, 27, 80, 0.1),
-    0 4px 10px 0 rgba(35, 139, 238, 0.45),
-    -2px -2px 6px 0 rgba(255, 255, 255, 0.85),
-    inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.85);
-  cursor: pointer;
-  transition: transform 0.15s ease;
-}
-input[type="range"]::-webkit-slider-thumb:hover {
-  transform: scale(1.15);
-}
-input[type="range"]::-webkit-slider-thumb:active {
-  transform: scale(0.95);
-}
-
-/* 14. Spatial Ambient Levitating Physics */
-@keyframes spatialFloatGentle {
-  0%, 100% {
-    transform: translateY(0px) translateZ(0);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
-  50% {
-    transform: translateY(-8px) translateZ(14px);
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .hero-photo {
+    animation: none;
+  }
+  .hero-photo + .hero-photo {
+    display: none;
+  }
+  .spark-line {
+    stroke-dashoffset: 0;
   }
 }
 
-@keyframes spatialFloatRev {
-  0%, 100% {
-    transform: translateY(0px) translateZ(0);
-  }
-  50% {
-    transform: translateY(8px) translateZ(10px);
-  }
-}
-
-@keyframes spatialPulseLight {
-  0%, 100% {
-    box-shadow:
-      0 3px 0px rgba(35, 139, 238, 0.06),
-      0 12px 28px -4px rgba(35, 139, 238, 0.18),
-      -6px -6px 18px 0 rgba(255, 255, 255, 0.95),
-      inset 0 1.5px 2px 0 rgba(255, 255, 255, 1);
-  }
-  50% {
-    box-shadow:
-      0 3px 0px rgba(35, 139, 238, 0.10),
-      0 18px 36px -4px rgba(35, 139, 238, 0.28),
-      -8px -8px 22px 0 rgba(255, 255, 255, 1),
-      inset 0 2px 3px 0 rgba(255, 255, 255, 1);
-  }
-}
-
-.animate-neu-float,
-.animate-spatial-float {
-  animation: spatialFloatGentle 6s ease-in-out infinite;
-}
-
-.animate-neu-float-rev,
-.animate-spatial-float-rev {
-  animation: spatialFloatRev 7s ease-in-out infinite;
-}
-
-.animate-spatial-pulse {
-  animation: spatialPulseLight 4s ease-in-out infinite;
-}
-
-/* Custom Refined Scrollbar */
+/* Scrollbar */
 ::-webkit-scrollbar {
-  width: 7px;
+  width: 10px;
+  height: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: rgba(238, 245, 251, 0.7);
+  background: theme('colors.frost.100');
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(35, 139, 238, 0.38);
+  background: theme('colors.navy.200');
   border-radius: 9999px;
-  border: 1.5px solid rgba(255, 255, 255, 0.85);
+  border: 2px solid theme('colors.frost.100');
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(35, 139, 238, 0.65);
+  background: theme('colors.navy.300');
 }

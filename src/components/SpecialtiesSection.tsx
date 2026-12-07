@@ -1,5 +1,5 @@
-import React, { useState, useMemo, useEffect } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
+import React, { useState, useMemo } from 'react';
+import { Modal } from './Modal';
 import { 
   Stethoscope, 
   Search, 
@@ -7,7 +7,6 @@ import {
   Tag,
   CheckCircle2,
   X,
-  Sparkles,
   ChevronRight,
   ShieldCheck
 } from 'lucide-react';
@@ -26,19 +25,8 @@ export const SpecialtiesSection: React.FC<SpecialtiesSectionProps> = ({
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSpecialty, setSelectedSpecialty] = useState<SpecialtyItem | null>(null);
 
-  useEffect(() => {
-    if (selectedSpecialty) {
-      document.body.style.overflow = 'hidden';
-    } else {
-      document.body.style.overflow = '';
-    }
-    return () => {
-      document.body.style.overflow = '';
-    };
-  }, [selectedSpecialty]);
-
   const filterTabs = [
-    { id: 'all', label: 'All Specialties', count: 22 },
+    { id: 'all', label: 'All Specialties', count: SPECIALTIES.length },
     { id: 'surgical', label: 'Surgical & Facility', count: 8 },
     { id: 'primary', label: 'Primary & Chronic', count: 7 },
     { id: 'diagnostics', label: 'Diagnostics & Therapy', count: 7 },
@@ -73,11 +61,11 @@ export const SpecialtiesSection: React.FC<SpecialtiesSectionProps> = ({
   };
 
   return (
-    <section id="specialties" className="py-16 sm:py-24 relative">
+    <section id="specialties" className="py-8 sm:py-12 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-10">
+        <div className="text-center max-w-2xl mx-auto mb-7">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full neu-glass-pill mb-3">
             <Stethoscope className="w-3.5 h-3.5 text-azure-600" />
             <span className="text-xs font-bold uppercase tracking-wider text-azure-600">
@@ -85,9 +73,9 @@ export const SpecialtiesSection: React.FC<SpecialtiesSectionProps> = ({
             </span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-navy tracking-tight mb-3">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-navy tracking-tight mb-3">
             Specialized Expertise for <br className="hidden sm:inline" />
-            <span className="bg-gradient-to-r from-azure-600 via-azure-500 to-cyan-500 bg-clip-text text-transparent">
+            <span className="text-azure-600">
               22 Healthcare Disciplines
             </span>
           </h2>
@@ -108,15 +96,16 @@ export const SpecialtiesSection: React.FC<SpecialtiesSectionProps> = ({
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => setActiveTab(tab.id as any)}
-                  className={`px-3.5 py-1.5 rounded-2xl text-xs font-bold transition-all flex items-center gap-1.5 ${
+                  onClick={() => setActiveTab(tab.id as typeof activeTab)}
+                  aria-pressed={isActive}
+                  className={`px-3.5 py-1.5 rounded-2xl text-xs font-bold transition-colors flex items-center gap-1.5 ${
                     isActive 
-                      ? 'spatial-pill clay-azure text-azure-600 shadow-sm' 
+                      ? 'spatial-pill clay-azure text-azure-600' 
                       : 'text-slate-600 hover:text-navy hover:bg-white/40'
                   }`}
                 >
                   <span>{tab.label}</span>
-                  <span className={`text-[10px] px-1.5 py-0.2 rounded-full ${isActive ? 'bg-azure-50 text-azure-700 font-bold' : 'bg-slate-200/60 text-slate-500'}`}>
+                  <span className={`text-[11px] px-1.5 py-0.5 rounded-full ${isActive ? 'bg-azure-50 text-azure-700 font-bold' : 'bg-slate-200/60 text-slate-500'}`}>
                     {tab.count}
                   </span>
                 </button>
@@ -130,27 +119,28 @@ export const SpecialtiesSection: React.FC<SpecialtiesSectionProps> = ({
             <input
               type="text"
               placeholder="Search specialty or code..."
+              aria-label="Search specialties"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-8 pr-3 py-1.5 text-xs rounded-xl neu-glass-input placeholder-slate-400 text-slate-700"
+              className="w-full pl-8 pr-3 py-1.5 rounded-xl text-base sm:text-xs neu-glass-input placeholder-slate-400 text-slate-700"
             />
           </div>
         </div>
 
         {/* 22 Specialties Cards Grid in Raised Spatial Clay */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3 sm:gap-4 mb-2">
           {filteredSpecialties.map((spec) => (
             <div
               key={spec.id}
               onClick={() => setSelectedSpecialty(spec)}
-              className="p-5 sm:p-6 rounded-3xl spatial-card flex flex-col justify-between cursor-pointer group"
+              className="p-4 rounded-2xl spatial-card flex flex-col justify-between cursor-pointer group"
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[10px] font-bold text-azure-700 spatial-pill px-2.5 py-0.5 rounded-full">
+                  <span className="text-[11px] font-bold text-azure-700 spatial-pill px-2.5 py-0.5 rounded-full">
                     {spec.categoryLabel}
                   </span>
-                  <span className="text-[11px] font-black text-mint-500 spatial-pill clay-mint px-2 py-0.5 rounded-md flex items-center gap-1">
+                  <span className="text-[11px] font-bold text-mint-500 spatial-pill clay-mint px-2 py-0.5 rounded-md flex items-center gap-1">
                     <span className="w-1.5 h-1.5 rounded-full bg-mint" />
                     {spec.cleanClaimRate} Clean
                   </span>
@@ -160,37 +150,9 @@ export const SpecialtiesSection: React.FC<SpecialtiesSectionProps> = ({
                   {spec.name}
                 </h3>
 
-                <p className="text-xs text-slate-600 leading-relaxed mb-3 font-normal">
+                <p className="text-xs text-slate-600 leading-relaxed mb-3 font-normal line-clamp-2">
                   {spec.description}
                 </p>
-
-                {/* Codes Tray */}
-                <div className="mb-3 p-2.5 rounded-2xl spatial-inset">
-                  <div className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-1">
-                    <Tag className="w-3 h-3 text-slate-400" />
-                    <span>Coding Focus</span>
-                  </div>
-                  <div className="flex flex-wrap gap-1">
-                    {spec.codes.map((code, cIdx) => (
-                      <span 
-                        key={cIdx}
-                        className="text-[10px] font-mono font-medium text-slate-700 spatial-pill px-2 py-0.5 rounded"
-                      >
-                        {code}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {/* EHCS Billing Advantage in Raised Pill */}
-                <div className="p-2.5 rounded-2xl spatial-pill clay-azure mb-4">
-                  <span className="text-[9px] font-bold text-azure-600 uppercase tracking-wider block mb-0.5">
-                    EHCS Advantage
-                  </span>
-                  <p className="text-xs font-semibold text-slate-700 leading-snug">
-                    {spec.keyHighlight}
-                  </p>
-                </div>
               </div>
 
               <div className="pt-2.5 border-t border-slate-200/50 flex items-center justify-between gap-2">
@@ -200,9 +162,9 @@ export const SpecialtiesSection: React.FC<SpecialtiesSectionProps> = ({
                     e.stopPropagation();
                     setSelectedSpecialty(spec);
                   }}
-                  className="inline-flex items-center gap-1.5 text-xs font-bold text-azure-600 hover:text-azure-700 spatial-button px-2.5 py-1 rounded-xl transition-all cursor-pointer focus:outline-none"
+                  className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 text-xs font-semibold text-azure-600 hover:text-azure-700 spatial-button px-2.5 py-1 rounded-xl transition-colors cursor-pointer focus:outline-none"
                 >
-                  <span>Full Details</span>
+                  <span>Details</span>
                   <ChevronRight className="w-3.5 h-3.5" />
                 </button>
 
@@ -212,7 +174,7 @@ export const SpecialtiesSection: React.FC<SpecialtiesSectionProps> = ({
                     e.stopPropagation();
                     handleAuditClick(spec.name);
                   }}
-                  className="inline-flex items-center gap-1 text-xs font-bold text-azure-600 hover:text-azure-700 spatial-button px-2.5 py-1 rounded-xl transition-all cursor-pointer focus:outline-none"
+                  className="inline-flex items-center gap-1 whitespace-nowrap shrink-0 text-xs font-semibold text-azure-600 hover:text-azure-700 spatial-button px-2.5 py-1 rounded-xl transition-colors cursor-pointer focus:outline-none"
                 >
                   <span>Audit</span>
                   <ArrowRight className="w-3.5 h-3.5" />
@@ -238,25 +200,9 @@ export const SpecialtiesSection: React.FC<SpecialtiesSectionProps> = ({
       </div>
 
       {/* Specialty Detail Modal with Smooth Backdrop Blur Transition */}
-      <AnimatePresence>
+      <Modal open={Boolean(selectedSpecialty)} onClose={() => setSelectedSpecialty(null)} label={selectedSpecialty ? selectedSpecialty.name : ''}>
         {selectedSpecialty && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.22, ease: 'easeOut' }}
-              onClick={() => setSelectedSpecialty(null)}
-              className="fixed inset-0 bg-navy/60 backdrop-blur-xl"
-            />
-
-            <motion.div
-              initial={{ opacity: 0, scale: 0.94, y: 16 }}
-              animate={{ opacity: 1, scale: 1, y: 0 }}
-              exit={{ opacity: 0, scale: 0.94, y: 16 }}
-              transition={{ type: 'spring', damping: 26, stiffness: 320 }}
-              className="relative w-full max-w-xl p-6 sm:p-7 rounded-3xl spatial-stage bg-white/95 border-white shadow-2xl z-10 my-auto"
-            >
+          <>
               <button
                 type="button"
                 onClick={() => setSelectedSpecialty(null)}
@@ -266,16 +212,16 @@ export const SpecialtiesSection: React.FC<SpecialtiesSectionProps> = ({
               </button>
 
               <div className="flex items-center gap-2 mb-2">
-                <span className="text-[10px] font-bold text-azure-600 spatial-pill px-2.5 py-0.5 rounded-full">
+                <span className="text-[11px] font-bold text-azure-600 spatial-pill px-2.5 py-0.5 rounded-full">
                   {selectedSpecialty.categoryLabel}
                 </span>
-                <span className="text-[10px] font-black text-mint-500 spatial-pill clay-mint px-2 py-0.5 rounded-md flex items-center gap-1">
+                <span className="text-[11px] font-bold text-mint-500 spatial-pill clay-mint px-2 py-0.5 rounded-md flex items-center gap-1">
                   <span className="w-1.5 h-1.5 rounded-full bg-mint" />
                   {selectedSpecialty.cleanClaimRate} First-Pass Clean Rate
                 </span>
               </div>
 
-              <h3 className="text-xl sm:text-2xl font-extrabold text-navy tracking-tight mb-2">
+              <h3 className="text-xl sm:text-2xl font-bold text-navy tracking-tight mb-2">
                 {selectedSpecialty.name}
               </h3>
 
@@ -287,7 +233,7 @@ export const SpecialtiesSection: React.FC<SpecialtiesSectionProps> = ({
 
               {/* Codes in Recessed Tray */}
               <div className="mb-4 p-3 rounded-2xl spatial-inset">
-                <div className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
+                <div className="flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
                   <Tag className="w-3.5 h-3.5 text-azure-600" />
                   <span>Clinical Coding &amp; Modifier Scope</span>
                 </div>
@@ -331,16 +277,14 @@ export const SpecialtiesSection: React.FC<SpecialtiesSectionProps> = ({
                     setSelectedSpecialty(null);
                     handleAuditClick(name);
                   }}
-                  className="px-4 py-2 rounded-xl bg-azure-600 hover:bg-azure-500 text-white text-xs font-bold shadow-md shadow-azure-600/30 transition-all flex items-center gap-1.5"
+                  className="px-4 py-2 rounded-xl btn-primary text-white text-xs font-bold transition-colors flex items-center gap-1.5"
                 >
-                  <Sparkles className="w-3 h-3" />
                   <span>Schedule Practice Audit for {selectedSpecialty.name}</span>
                 </button>
               </div>
-            </motion.div>
-          </div>
+          </>
         )}
-      </AnimatePresence>
+      </Modal>
     </section>
   );
 };

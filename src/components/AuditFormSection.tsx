@@ -1,6 +1,5 @@
 import React from 'react';
 import { 
-  Sparkles, 
   CheckCircle2, 
   FileCheck2, 
   Phone,
@@ -21,21 +20,20 @@ export const AuditFormSection: React.FC<AuditFormSectionProps> = ({
   initialDenialRate
 }) => {
   return (
-    <section id="audit" className="py-16 sm:py-24 relative overflow-hidden">
+    <section id="audit" className="py-8 sm:py-12 relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-8">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full neu-glass-pill mb-3">
-            <Sparkles className="w-3.5 h-3.5 text-azure-600" />
             <span className="text-xs font-bold uppercase tracking-wider text-azure-600">
               Zero Obligation Practice Analysis
             </span>
           </div>
 
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-extrabold text-navy tracking-tight mb-3">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-navy tracking-tight mb-3">
             Schedule Your Free <br className="hidden sm:inline" />
-            <span className="bg-gradient-to-r from-azure-600 to-cyan-500 bg-clip-text text-transparent">
+            <span className="text-azure-600">
               Practice Revenue Audit
             </span>
           </h2>
@@ -56,13 +54,13 @@ export const AuditFormSection: React.FC<AuditFormSectionProps> = ({
                 <img 
                   src="/images/doctor-audit-consult.png" 
                   alt="Senior Medical Billing Auditor Reviewing Practice Data" 
-                  className="w-full h-44 object-cover object-top filter brightness-[0.98] group-hover:scale-105 transition-transform duration-500"
+                  className="w-full h-44 object-cover object-top filter brightness-[0.98] transition-transform duration-500"
                   loading="lazy"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/30 to-transparent flex flex-col justify-end p-3.5">
-                  <div className="flex items-center gap-1.5 spatial-pill px-2.5 py-0.5 rounded-full bg-white/90 text-navy w-fit mb-1 shadow-sm">
+                  <div className="flex items-center gap-1.5 spatial-pill px-2.5 py-0.5 rounded-full bg-white/90 text-navy w-fit mb-1">
                     <ShieldCheck className="w-3.5 h-3.5 text-azure-600" />
-                    <span className="text-[10px] font-bold">AAPC Senior Auditor Review</span>
+                    <span className="text-[11px] font-bold">AAPC Senior Auditor Review</span>
                   </div>
                   <p className="text-white text-xs font-semibold drop-shadow-sm">
                     Comprehensive 48-Hour Chart &amp; Claim Analysis
@@ -76,7 +74,7 @@ export const AuditFormSection: React.FC<AuditFormSectionProps> = ({
                 </div>
                 <div>
                   <h3 className="text-sm font-bold text-navy">Audit Scope</h3>
-                  <p className="text-[10px] text-slate-500 font-medium">Delivered within 48 Hours</p>
+                  <p className="text-[11px] text-slate-500 font-medium">Delivered within 48 Hours</p>
                 </div>
               </div>
 
@@ -124,7 +122,7 @@ export const AuditFormSection: React.FC<AuditFormSectionProps> = ({
             </div>
 
             <div className="p-3.5 rounded-2xl spatial-inset">
-              <span className="text-[10px] font-bold uppercase text-slate-400 block mb-0.5">
+              <span className="text-[11px] font-bold uppercase text-slate-400 block mb-0.5">
                 Prefer a confidential phone consultation?
               </span>
               <a 
@@ -140,7 +138,7 @@ export const AuditFormSection: React.FC<AuditFormSectionProps> = ({
           {/* Right Column: Spatial Form Container */}
           <div className="lg:col-span-7 p-6 sm:p-7 rounded-3xl spatial-stage">
             <div className="mb-4">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-azure-600">
+              <span className="text-[11px] font-bold uppercase tracking-wider text-azure-600">
                 Confidential Assessment
               </span>
               <h3 className="text-base font-bold text-navy mt-0.5">

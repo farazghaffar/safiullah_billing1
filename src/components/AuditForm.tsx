@@ -1,6 +1,5 @@
-import React, { useState } from 'react';
+import React, { useId, useState } from 'react';
 import { 
-  Sparkles, 
   CheckCircle2, 
   Lock, 
   Building2, 
@@ -13,23 +12,25 @@ import {
   MessageSquare,
   AlertCircle
 } from 'lucide-react';
-import confetti from 'canvas-confetti';
 import { SPECIALTIES, EHR_PLATFORMS, COMPANY_INFO } from '../data/billingData';
+
+// Where audit requests are delivered (a form backend such as Formspree, or your
+// own API). Set VITE_AUDIT_FORM_ENDPOINT in a .env file.
+const AUDIT_ENDPOINT: string | undefined = (import.meta as unknown as { env?: Record<string, string | undefined> }).env
+  ?.VITE_AUDIT_FORM_ENDPOINT;
 
 interface AuditFormProps {
   initialSpecialty?: string;
   initialVolume?: number;
   initialDenialRate?: number;
   onSuccess?: () => void;
-  isModal?: boolean;
 }
 
 export const AuditForm: React.FC<AuditFormProps> = ({
   initialSpecialty = "",
   initialVolume,
   initialDenialRate,
-  onSuccess,
-  isModal = false
+  onSuccess
 }) => {
   const [formData, setFormData] = useState({
     fullName: '',
@@ -37,7 +38,9 @@ export const AuditForm: React.FC<AuditFormProps> = ({
     email: '',
     phone: '',
     specialty: initialSpecialty || SPECIALTIES[0].name,
-    billingVolume: initialVolume ? (initialVolume > 500000 ? '$500k+' : initialVolume > 150000 ? '$150k-$500k' : '$50k-$150k') : '$150k-$500k',
+    billingVolume: initialVolume
+      ? initialVolume >= 500000 ? '$500k+' : initialVolume >= 150000 ? '$150k-$500k' : initialVolume >= 50000 ? '$50k-$150k' : '<$50k'
+      : '$150k-$500k',
     ehrSoftware: EHR_PLATFORMS[0],
     notes: initialDenialRate ? `Estimated denial rate: ${initialDenialRate}%. Looking for RCM acceleration.` : '',
     hipaaConsent: false
@@ -46,6 +49,8 @@ export const AuditForm: React.FC<AuditFormProps> = ({
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+  const uid = useId();
 
   const validate = () => {
     const newErrors: Record<string, string> = {};
@@ -74,28 +79,33 @@ export const AuditForm: React.FC<AuditFormProps> = ({
     return Object.keys(newErrors).length === 0;
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!validate()) return;
 
     setIsSubmitting(true);
+    setSubmitError('');
 
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSubmitted(true);
-
-      try {
-        confetti({
-          particleCount: 60,
-          spread: 60,
-          origin: { y: 0.6 }
+    try {
+      if (AUDIT_ENDPOINT) {
+        const response = await fetch(AUDIT_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(formData)
         });
-      } catch (err) {}
-
-      if (onSuccess) {
-        setTimeout(onSuccess, 2500);
+        if (!response.ok) throw new Error(`Request failed (${response.status})`);
+      } else {
+        // No endpoint configured: nothing is sent anywhere yet.
+        console.warn('Audit form: set VITE_AUDIT_FORM_ENDPOINT to deliver submissions.');
+        await new Promise((resolve) => setTimeout(resolve, 600));
       }
-    }, 800);
+      setIsSubmitted(true);
+      if (onSuccess) setTimeout(onSuccess, 3500);
+    } catch {
+      setSubmitError(`We could not send your request. Please call ${COMPANY_INFO.phoneDisplay} instead.`);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   if (isSubmitted) {
@@ -105,11 +115,11 @@ export const AuditForm: React.FC<AuditFormProps> = ({
           <CheckCircle2 className="w-7 h-7" />
         </div>
 
-        <span className="text-[10px] font-bold uppercase tracking-wider text-azure-600 neu-glass-pill px-3 py-1 rounded-full mb-2">
+        <span className="text-[11px] font-bold uppercase tracking-wider text-azure-600 neu-glass-pill px-3 py-1 rounded-full mb-2">
           Audit Request Received
         </span>
 
-        <h3 className="text-xl sm:text-2xl font-extrabold text-navy tracking-tight mb-2">
+        <h3 className="text-xl sm:text-2xl font-bold text-navy tracking-tight mb-2">
           Thank You, {formData.fullName}!
         </h3>
 
@@ -140,45 +150,48 @@ export const AuditForm: React.FC<AuditFormProps> = ({
   }
 
   return (
-    <form onSubmit={handleSubmit} className="space-y-3.5">
+    <form onSubmit={handleSubmit} className="space-y-3.5" noValidate>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <label className="text-xs font-bold text-navy flex items-center gap-1 mb-1">
+          <label htmlFor={`${uid}-fullName`} className="text-xs font-bold text-navy flex items-center gap-1 mb-1">
             <User className="w-3.5 h-3.5 text-azure-600" />
             <span>Full Name *</span>
           </label>
           <input
+            id={`${uid}-fullName`}
             type="text"
+            autoComplete="name"
             placeholder="Dr. Alexander Wright, MD"
             value={formData.fullName}
             onChange={(e) => setFormData({ ...formData, fullName: e.target.value })}
-            className={`w-full px-3.5 py-2.5 rounded-xl text-xs neu-glass-input text-slate-800 ${
+            className={`w-full px-3.5 py-2.5 rounded-xl text-base sm:text-sm neu-glass-input text-slate-800 ${
               errors.fullName ? 'border-red-400 bg-red-50/30' : ''
             }`}
           />
           {errors.fullName && (
-            <span className="text-[10px] text-red-500 font-medium mt-0.5 flex items-center gap-1">
+            <span className="text-[11px] text-red-500 font-medium mt-0.5 flex items-center gap-1">
               <AlertCircle className="w-3 h-3" /> {errors.fullName}
             </span>
           )}
         </div>
 
         <div>
-          <label className="text-xs font-bold text-navy flex items-center gap-1 mb-1">
+          <label htmlFor={`${uid}-practiceName`} className="text-xs font-bold text-navy flex items-center gap-1 mb-1">
             <Building2 className="w-3.5 h-3.5 text-azure-600" />
             <span>Practice / Clinic Name *</span>
           </label>
           <input
+            id={`${uid}-practiceName`}
             type="text"
             placeholder="Apex Surgical & Medical Institute"
             value={formData.practiceName}
             onChange={(e) => setFormData({ ...formData, practiceName: e.target.value })}
-            className={`w-full px-3.5 py-2.5 rounded-xl text-xs neu-glass-input text-slate-800 ${
+            className={`w-full px-3.5 py-2.5 rounded-xl text-base sm:text-sm neu-glass-input text-slate-800 ${
               errors.practiceName ? 'border-red-400 bg-red-50/30' : ''
             }`}
           />
           {errors.practiceName && (
-            <span className="text-[10px] text-red-500 font-medium mt-0.5 flex items-center gap-1">
+            <span className="text-[11px] text-red-500 font-medium mt-0.5 flex items-center gap-1">
               <AlertCircle className="w-3 h-3" /> {errors.practiceName}
             </span>
           )}
@@ -187,42 +200,46 @@ export const AuditForm: React.FC<AuditFormProps> = ({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <label className="text-xs font-bold text-navy flex items-center gap-1 mb-1">
+          <label htmlFor={`${uid}-email`} className="text-xs font-bold text-navy flex items-center gap-1 mb-1">
             <Mail className="w-3.5 h-3.5 text-azure-600" />
             <span>Practice Email *</span>
           </label>
           <input
+            id={`${uid}-email`}
             type="email"
+            autoComplete="email"
             placeholder="billing@apexmedical.com"
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-            className={`w-full px-3.5 py-2.5 rounded-xl text-xs neu-glass-input text-slate-800 ${
+            className={`w-full px-3.5 py-2.5 rounded-xl text-base sm:text-sm neu-glass-input text-slate-800 ${
               errors.email ? 'border-red-400 bg-red-50/30' : ''
             }`}
           />
           {errors.email && (
-            <span className="text-[10px] text-red-500 font-medium mt-0.5 flex items-center gap-1">
+            <span className="text-[11px] text-red-500 font-medium mt-0.5 flex items-center gap-1">
               <AlertCircle className="w-3 h-3" /> {errors.email}
             </span>
           )}
         </div>
 
         <div>
-          <label className="text-xs font-bold text-navy flex items-center gap-1 mb-1">
+          <label htmlFor={`${uid}-phone`} className="text-xs font-bold text-navy flex items-center gap-1 mb-1">
             <Phone className="w-3.5 h-3.5 text-azure-600" />
             <span>Direct Phone Number *</span>
           </label>
           <input
+            id={`${uid}-phone`}
             type="tel"
+            autoComplete="tel"
             placeholder="(555) 000-0000"
             value={formData.phone}
             onChange={(e) => setFormData({ ...formData, phone: e.target.value })}
-            className={`w-full px-3.5 py-2.5 rounded-xl text-xs neu-glass-input text-slate-800 ${
+            className={`w-full px-3.5 py-2.5 rounded-xl text-base sm:text-sm neu-glass-input text-slate-800 ${
               errors.phone ? 'border-red-400 bg-red-50/30' : ''
             }`}
           />
           {errors.phone && (
-            <span className="text-[10px] text-red-500 font-medium mt-0.5 flex items-center gap-1">
+            <span className="text-[11px] text-red-500 font-medium mt-0.5 flex items-center gap-1">
               <AlertCircle className="w-3 h-3" /> {errors.phone}
             </span>
           )}
@@ -231,14 +248,15 @@ export const AuditForm: React.FC<AuditFormProps> = ({
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
         <div>
-          <label className="text-xs font-bold text-navy flex items-center gap-1 mb-1">
+          <label htmlFor={`${uid}-specialty`} className="text-xs font-bold text-navy flex items-center gap-1 mb-1">
             <Stethoscope className="w-3.5 h-3.5 text-azure-600" />
             <span>Medical Specialty *</span>
           </label>
           <select
+            id={`${uid}-specialty`}
             value={formData.specialty}
             onChange={(e) => setFormData({ ...formData, specialty: e.target.value })}
-            className="w-full px-3 py-2.5 rounded-xl text-xs neu-glass-input text-slate-800 bg-white"
+            className="w-full px-3 py-2.5 rounded-xl text-base sm:text-sm neu-glass-input text-slate-800 bg-white"
           >
             {SPECIALTIES.map((spec) => (
               <option key={spec.id} value={spec.name}>
@@ -249,14 +267,15 @@ export const AuditForm: React.FC<AuditFormProps> = ({
         </div>
 
         <div>
-          <label className="text-xs font-bold text-navy flex items-center gap-1 mb-1">
+          <label htmlFor={`${uid}-billingVolume`} className="text-xs font-bold text-navy flex items-center gap-1 mb-1">
             <DollarSign className="w-3.5 h-3.5 text-azure-600" />
             <span>Monthly Billing Volume *</span>
           </label>
           <select
+            id={`${uid}-billingVolume`}
             value={formData.billingVolume}
             onChange={(e) => setFormData({ ...formData, billingVolume: e.target.value })}
-            className="w-full px-3 py-2.5 rounded-xl text-xs neu-glass-input text-slate-800 bg-white"
+            className="w-full px-3 py-2.5 rounded-xl text-base sm:text-sm neu-glass-input text-slate-800 bg-white"
           >
             <option value="<$50k">&lt; $50,000 / month (Emerging Clinic)</option>
             <option value="$50k-$150k">$50,000 - $150,000 / month (Standard Practice)</option>
@@ -267,14 +286,15 @@ export const AuditForm: React.FC<AuditFormProps> = ({
       </div>
 
       <div>
-        <label className="text-xs font-bold text-navy flex items-center gap-1 mb-1">
+        <label htmlFor={`${uid}-ehrSoftware`} className="text-xs font-bold text-navy flex items-center gap-1 mb-1">
           <Layers className="w-3.5 h-3.5 text-azure-600" />
           <span>Current EHR / Billing Software</span>
         </label>
         <select
+            id={`${uid}-ehrSoftware`}
           value={formData.ehrSoftware}
           onChange={(e) => setFormData({ ...formData, ehrSoftware: e.target.value })}
-          className="w-full px-3 py-2.5 rounded-xl text-xs neu-glass-input text-slate-800 bg-white"
+          className="w-full px-3 py-2.5 rounded-xl text-base sm:text-sm neu-glass-input text-slate-800 bg-white"
         >
           {EHR_PLATFORMS.map((ehr, idx) => (
             <option key={idx} value={ehr}>{ehr}</option>
@@ -284,16 +304,17 @@ export const AuditForm: React.FC<AuditFormProps> = ({
       </div>
 
       <div>
-        <label className="text-xs font-bold text-navy flex items-center gap-1 mb-1">
+        <label htmlFor={`${uid}-notes`} className="text-xs font-bold text-navy flex items-center gap-1 mb-1">
           <MessageSquare className="w-3.5 h-3.5 text-azure-600" />
           <span>Practice Notes / Billing Challenges (Optional)</span>
         </label>
         <textarea
+            id={`${uid}-notes`}
           rows={2}
           placeholder="E.g., high denial rate on surgical modifiers, aging A/R over 90 days, or credentialing needs..."
           value={formData.notes}
           onChange={(e) => setFormData({ ...formData, notes: e.target.value })}
-          className="w-full px-3.5 py-2 rounded-xl text-xs neu-glass-input text-slate-800 resize-none"
+          className="w-full px-3.5 py-2 rounded-xl text-base sm:text-sm neu-glass-input text-slate-800 resize-none"
         />
       </div>
 
@@ -305,33 +326,38 @@ export const AuditForm: React.FC<AuditFormProps> = ({
             onChange={(e) => setFormData({ ...formData, hipaaConsent: e.target.checked })}
             className="mt-0.5 w-3.5 h-3.5 text-azure-600 rounded cursor-pointer"
           />
-          <span className="text-[10px] text-slate-600 leading-snug">
+          <span className="text-[11px] text-slate-600 leading-snug">
             I agree to the Terms of Service &amp; Privacy Policy and authorize EHCS to contact me regarding healthcare billing optimization. (HIPAA Protected).
           </span>
         </label>
         {errors.hipaaConsent && (
-          <span className="text-[10px] text-red-500 font-medium block mt-0.5">
+          <span className="text-[11px] text-red-500 font-medium block mt-0.5">
             {errors.hipaaConsent}
           </span>
         )}
       </div>
 
+      {submitError && (
+        <p role="alert" className="text-xs font-medium text-red-600 flex items-center gap-1.5">
+          <AlertCircle className="w-4 h-4 shrink-0" /> {submitError}
+        </p>
+      )}
+
       <button
         type="submit"
         disabled={isSubmitting}
-        className="w-full py-3.5 rounded-2xl bg-gradient-to-r from-azure-600 via-azure-500 to-azure-600 hover:from-azure-500 hover:to-azure-600 text-white font-extrabold text-xs sm:text-sm shadow-[0_6px_20px_rgba(35,139,238,0.4),inset_0_1px_1px_rgba(255,255,255,0.4)] transition-all flex items-center justify-center gap-1.5 active:scale-95 disabled:opacity-75"
+        className="w-full py-3.5 rounded-xl btn-primary font-semibold text-sm flex items-center justify-center gap-1.5 active:translate-y-px disabled:opacity-75"
       >
         {isSubmitting ? (
-          <span>Analyzing Practice Profile...</span>
+          <span>Sending…</span>
         ) : (
           <>
-            <Sparkles className="w-3.5 h-3.5 text-white" />
-            <span>Request Confidential Audit &#10140;</span>
+            <span>Request confidential audit</span>
           </>
         )}
       </button>
 
-      <div className="flex items-center justify-center gap-1.5 text-[10px] text-slate-400 pt-0.5">
+      <div className="flex items-center justify-center gap-1.5 text-[11px] text-slate-400 pt-0.5">
         <Lock className="w-3 h-3" />
         <span>256-Bit SSL Encrypted • 100% Confidential Practice Assessment</span>
       </div>

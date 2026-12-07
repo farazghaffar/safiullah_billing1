@@ -49,6 +49,27 @@
 }
 
 @layer components {
+  /* 0. Page container. It widens twice on big monitors so the sides are not
+     left empty, and stays at a comfortable 1280px on laptops. */
+  .wrap {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1rem;
+  }
+  @media (min-width: 640px) {
+    .wrap { padding-inline: 1.5rem; }
+  }
+  @media (min-width: 1024px) {
+    .wrap { padding-inline: 2rem; }
+  }
+  @media (min-width: 1536px) {
+    .wrap { max-width: 94rem; }
+  }
+  @media (min-width: 1800px) {
+    .wrap { max-width: 108rem; }
+  }
+
   /* 1. Card */
   .spatial-card,
   .clay-card,
@@ -177,6 +198,25 @@
     transform: translateY(1px);
   }
 
+  /* 13. Photo strip on cards and page banners */
+  .card-photo {
+    position: relative;
+    overflow: hidden;
+    background: theme('colors.frost.200');
+  }
+  .card-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transform: scale(1.06);
+  }
+  .card-photo-shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(11, 42, 40, 0.55), rgba(11, 42, 40, 0.08) 55%, rgba(11, 42, 40, 0));
+    pointer-events: none;
+  }
+
   /* 12. Accent button, for dark surfaces */
   .btn-accent {
     background: theme('colors.sun.400');
@@ -291,6 +331,85 @@ input[type='range']:focus-visible::-webkit-slider-thumb {
   animation: modalRise 0.35s ease-out both;
 }
 
+/* Photos drift slowly while their card is on screen ("is-live" is set by an
+   IntersectionObserver). Transform only, so it never repaints the page. */
+.card-photo.is-live img {
+  animation: photoDrift var(--drift-time, 18s) ease-in-out infinite alternate;
+  will-change: transform;
+}
+@keyframes photoDrift {
+  from { transform: scale(1.06) translate3d(0, 0, 0); }
+  to { transform: scale(1.16) translate3d(var(--drift-x, -2.5%), var(--drift-y, -2%), 0); }
+}
+
+/* Heart-monitor line: a short bright segment runs along a faint trace. */
+.ecg-base {
+  opacity: 0.28;
+}
+.ecg-run {
+  stroke-dasharray: 0.14 0.86;
+  stroke-dashoffset: 1;
+  animation: ecgRun 3s linear infinite;
+}
+@keyframes ecgRun {
+  to { stroke-dashoffset: 0; }
+}
+
+/* Double "lub-dub" pulse for small heart icons. */
+.beat {
+  animation: beat 1.6s ease-in-out infinite;
+  transform-origin: center;
+}
+@keyframes beat {
+  0%, 36%, 100% { transform: scale(1); }
+  10% { transform: scale(1.28); }
+  20% { transform: scale(1); }
+  28% { transform: scale(1.16); }
+}
+
+/* Page change: content fades up once. */
+.page-in {
+  animation: pageIn 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Accordion body opens and closes smoothly without measuring heights in JS. */
+.acc {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 0.28s ease;
+}
+.acc.is-open {
+  grid-template-rows: 1fr;
+}
+.acc > div {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* Arrow inside a button or card slides a little on hover. */
+.nudge {
+  transition: transform 0.2s ease;
+}
+.group:hover .nudge {
+  transform: translateX(3px);
+}
+
+/* Low-powered devices (class set at start-up): keep the one-shot fades, drop
+   the loops. */
+html.lite .card-photo.is-live img,
+html.lite .ecg-run,
+html.lite .beat {
+  animation: none;
+}
+html.lite .ecg-run {
+  stroke-dasharray: none;
+  opacity: 0.6;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -308,6 +427,10 @@ input[type='range']:focus-visible::-webkit-slider-thumb {
   }
   .spark-line {
     stroke-dashoffset: 0;
+  }
+  .ecg-run {
+    stroke-dasharray: none;
+    opacity: 0.6;
   }
 }
 

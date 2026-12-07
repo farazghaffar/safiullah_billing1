@@ -8,7 +8,7 @@ import {
   Award, 
   CheckCircle2, 
   ArrowRight
-} from 'lucide-react';
+} from './icons';
 import { COMPANY_INFO, SERVICES, SPECIALTIES } from '../data/billingData';
 import { pageHref } from '../router';
 import { LogoMark } from './Logo';
@@ -24,7 +24,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenAuditModal }) => {
       
       {/* Ambient Radial Lights */}
 
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="wrap">
         
         {/* Dark Neumorphic Trust & Certification Badges Strip */}
         <div className="p-4 sm:p-5 rounded-2xl bg-white/5 border border-white/10 mb-8">

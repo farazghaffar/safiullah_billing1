@@ -4,7 +4,7 @@ import {
   FileCheck2, 
   Phone,
   ShieldCheck
-} from 'lucide-react';
+} from './icons';
 import { AuditForm } from './AuditForm';
 import { COMPANY_INFO } from '../data/billingData';
 
@@ -21,42 +21,17 @@ export const AuditFormSection: React.FC<AuditFormSectionProps> = ({
 }) => {
   return (
     <section id="audit" className="py-8 sm:py-12 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="wrap">
         
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-8">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full neu-glass-pill mb-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-azure-600">
-              Zero Obligation Practice Analysis
-            </span>
-          </div>
-
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-navy tracking-tight mb-3">
-            Schedule Your Free <br className="hidden sm:inline" />
-            <span className="text-azure-600">
-              Practice Revenue Audit
-            </span>
-          </h2>
-
-          <p className="text-xs sm:text-sm text-slate-600 font-normal">
-            Discover hidden revenue leaks, benchmark your specialty coding against national standards, and learn how EHCS can accelerate your cash flow.
-          </p>
-        </div>
-
         {/* 2-Column Spatial Clay Container */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start max-w-6xl mx-auto">
           
           {/* Left Column: Scope Card with Senior Auditor Visual */}
           <div className="lg:col-span-5 p-6 rounded-3xl spatial-stage clay-azure flex flex-col justify-between">
             <div>
               {/* Doctor Consultant Visual Banner */}
-              <div className="relative rounded-2xl overflow-hidden mb-5 spatial-inset border border-white/80 group">
-                <img 
-                  src="/images/doctor-audit-consult.png" 
-                  alt="Senior Medical Billing Auditor Reviewing Practice Data" 
-                  className="w-full h-44 object-cover object-top filter brightness-[0.98] transition-transform duration-500"
-                  loading="lazy"
-                />
+              <div className="card-photo is-live rounded-2xl mb-5 h-44">
+                <img src="/images/cards/report-review.webp" alt="A physician reviewing practice reports" width={640} height={400} loading="lazy" decoding="async" />
                 <div className="absolute inset-0 bg-gradient-to-t from-navy/85 via-navy/30 to-transparent flex flex-col justify-end p-3.5">
                   <div className="flex items-center gap-1.5 spatial-pill px-2.5 py-0.5 rounded-full bg-white/90 text-navy w-fit mb-1">
                     <ShieldCheck className="w-3.5 h-3.5 text-azure-600" />

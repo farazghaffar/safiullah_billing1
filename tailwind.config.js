@@ -8,6 +8,10 @@ export default {
   ],
   theme: {
     extend: {
+      // Very wide desktops: card grids go to six in a row.
+      screens: {
+        '3xl': '1800px',
+      },
       // EHCS palette: evergreen ink, jade primary, saffron accent on warm ivory.
       // The colour keys keep their original names (navy / azure / mint / frost)
       // so every component follows the palette from this one file.

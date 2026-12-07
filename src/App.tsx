@@ -2,7 +2,9 @@ import React, { useEffect, useState } from 'react';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { KpiStrip } from './components/KpiStrip';
-import { HomeHighlights } from './components/HomeHighlights';
+import { ResultsBand } from './components/ResultsBand';
+import { PageHeader } from './components/PageHeader';
+import { Calculator, FileCheck2, HelpCircle, Layers, ShieldCheck, Stethoscope, Workflow } from './components/icons';
 import { PillarsSection } from './components/PillarsSection';
 import { RoiCalculator } from './components/RoiCalculator';
 import { ServicesSection } from './components/ServicesSection';
@@ -68,12 +70,14 @@ export const App: React.FC = () => {
     <div className="min-h-screen flex flex-col">
       <Navbar page={page} onOpenAuditModal={() => openAudit()} />
 
-      <main className="flex-1">
+      {/* The key remounts the page wrapper on navigation so it fades in once. */}
+      <main key={page} className="flex-1 page-in">
         {page === 'home' && (
           <>
             <Hero onOpenAuditModal={() => openAudit()} />
             <KpiStrip />
-            <HomeHighlights />
+            <ServicesSection preview onOpenAuditModal={() => openAudit()} />
+            <ResultsBand />
             <TestimonialsSection />
             {cta}
           </>
@@ -81,6 +85,14 @@ export const App: React.FC = () => {
 
         {page === 'services' && (
           <>
+            <PageHeader
+              image="services"
+              icon={Layers}
+              eyebrow="Complete billing architecture"
+              title={<>Core services <span className="text-sun-300">directory</span></>}
+              text="From pre-visit eligibility screening to aggressive aging A/R recovery, explore our 10 specialized revenue cycle solutions engineered for practice growth."
+              position="60% 22%"
+            />
             <ServicesSection onOpenAuditModal={() => openAudit()} />
             {cta}
           </>
@@ -88,6 +100,14 @@ export const App: React.FC = () => {
 
         {page === 'specialties' && (
           <>
+            <PageHeader
+              image="specialties"
+              icon={Stethoscope}
+              eyebrow="Cross-disciplinary medical billing"
+              title={<>Specialized expertise for <span className="text-sun-300">22 healthcare disciplines</span></>}
+              text="Every clinical specialty operates with unique modifier guidelines, CPT nuances, and payer fee schedules. Our AAPC-certified specialists protect every dollar."
+              position="50% 18%"
+            />
             <SpecialtiesSection
               onSelectSpecialtyForAudit={(specialty) => openAudit({ specialty })}
               onOpenAuditModal={() => openAudit()}
@@ -98,6 +118,14 @@ export const App: React.FC = () => {
 
         {page === 'why-ehcs' && (
           <>
+            <PageHeader
+              image="why-ehcs"
+              icon={ShieldCheck}
+              eyebrow="Why choose EHCS"
+              title={<>Your dedicated <span className="text-sun-300">billing &amp; RCM specialists</span></>}
+              text="We combine modern healthcare billing intelligence with genuine human attention, ensuring each decision protects your practice's cash flow and patient relationships."
+              position="50% 25%"
+            />
             <PillarsSection onOpenAuditModal={() => openAudit()} />
             <TestimonialsSection />
             {cta}
@@ -106,6 +134,14 @@ export const App: React.FC = () => {
 
         {page === 'process' && (
           <>
+            <PageHeader
+              image="process"
+              icon={Workflow}
+              eyebrow="Battle-tested revenue engineering"
+              title={<>The 6-step <span className="text-sun-300">revenue workflow</span></>}
+              text="A synchronized, airtight lifecycle designed to accelerate cash flow velocity, eliminate denial lag, and maintain audit-proof billing compliance."
+              position="60% 30%"
+            />
             <WorkflowSection onOpenAuditModal={() => openAudit()} />
             {cta}
           </>
@@ -113,6 +149,14 @@ export const App: React.FC = () => {
 
         {page === 'roi-calculator' && (
           <>
+            <PageHeader
+              image="roi-calculator"
+              icon={Calculator}
+              eyebrow="Interactive practice revenue simulator"
+              title={<>Calculate your practice's <span className="text-sun-300">hidden revenue recovery</span></>}
+              text="Adjust your monthly billing volume and current denial rate to see how much stalled cash flow EHCS can recover for your healthcare practice every year."
+              position="70% 45%"
+            />
             <RoiCalculator onOpenAuditModalWithData={(roi) => openAudit(roi)} />
             {cta}
           </>
@@ -120,12 +164,32 @@ export const App: React.FC = () => {
 
         {page === 'faq' && (
           <>
+            <PageHeader
+              image="faq"
+              icon={HelpCircle}
+              eyebrow="Clear answers for healthcare providers"
+              title={<>Frequently asked <span className="text-sun-300">questions</span></>}
+              text="Everything you need to know about partnering with EHCS, integrating with your EHR, and our performance guarantees."
+              position="50% 30%"
+            />
             <FaqSection />
             {cta}
           </>
         )}
 
-        {page === 'audit' && <AuditFormSection />}
+        {page === 'audit' && (
+          <>
+            <PageHeader
+              image="audit"
+              icon={FileCheck2}
+              eyebrow="Zero obligation practice analysis"
+              title={<>Schedule your free <span className="text-sun-300">practice revenue audit</span></>}
+              text="Discover hidden revenue leaks, benchmark your specialty coding against national standards, and learn how EHCS can accelerate your cash flow."
+              position="60% 55%"
+            />
+            <AuditFormSection />
+          </>
+        )}
       </main>
 
       <Footer onOpenAuditModal={() => openAudit()} />

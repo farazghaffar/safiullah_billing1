@@ -6,7 +6,7 @@ import {
   Quote, 
   TrendingUp,
   ShieldCheck
-} from 'lucide-react';
+} from './icons';
 import { TESTIMONIALS } from '../data/billingData';
 
 const DOCTOR_AVATARS: Record<string, string> = {
@@ -31,7 +31,7 @@ export const TestimonialsSection: React.FC = () => {
 
   return (
     <section id="testimonials" className="py-8 sm:py-12 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="wrap">
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-7">
@@ -54,7 +54,7 @@ export const TestimonialsSection: React.FC = () => {
         </div>
 
         {/* Carousel Container */}
-        <div className="max-w-3xl mx-auto">
+        <div className="max-w-4xl mx-auto">
           <div className="p-5 sm:p-7 rounded-3xl spatial-stage relative overflow-hidden">
             {/* Ambient subtle glow behind card */}
 
@@ -62,17 +62,17 @@ export const TestimonialsSection: React.FC = () => {
             <div className="flex flex-wrap items-center justify-between gap-2 mb-4 relative z-10">
               <div className="flex items-center gap-2">
                 <div className="w-11 h-11 rounded-2xl spatial-icon flex items-center justify-center text-azure-600">
-                  <Quote className="w-5 h-5" />
+                  <Quote className="w-5 h-5" weight="fill" />
                 </div>
                 <div className="flex items-center gap-0.5 ml-1">
                   {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-3.5 h-3.5 fill-sun-400 text-sun-400" />
+                    <Star key={i} className="w-3.5 h-3.5 text-sun-400" weight="fill" />
                   ))}
                 </div>
               </div>
 
               <div className="flex items-center gap-1.5 spatial-pill clay-mint px-3 py-1 rounded-full">
-                <TrendingUp className="w-3.5 h-3.5 text-mint-500" />
+                <TrendingUp className="w-3.5 h-3.5 text-mint-500" weight="bold" />
                 <span className="text-xs font-bold text-navy">{current.metric}</span>
                 <span className="text-[11px] text-slate-500 font-semibold">{current.metricLabel}</span>
               </div>
@@ -100,7 +100,7 @@ export const TestimonialsSection: React.FC = () => {
                 <div>
                   <h4 className="text-xs sm:text-sm font-bold text-navy flex items-center gap-1.5">
                     <span>{current.author}</span>
-                    <ShieldCheck className="w-3.5 h-3.5 text-azure-600" />
+                    <ShieldCheck className="w-3.5 h-3.5 text-azure-600" weight="fill" />
                   </h4>
                   <p className="text-[11px] text-slate-500 font-medium">
                     {current.title}

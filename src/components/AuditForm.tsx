@@ -11,7 +11,7 @@ import {
   Layers, 
   MessageSquare,
   AlertCircle
-} from 'lucide-react';
+} from './icons';
 import { SPECIALTIES, EHR_PLATFORMS, COMPANY_INFO } from '../data/billingData';
 
 // Where audit requests are delivered (a form backend such as Formspree, or your

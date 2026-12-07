@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { Calculator, DollarSign, TrendingUp, Clock, ArrowRight, ShieldCheck, Check } from 'lucide-react';
+import { Calculator, DollarSign, TrendingUp, Clock, ArrowRight, ShieldCheck, Check } from './icons';
 
 interface RoiCalculatorProps {
   onOpenAuditModalWithData?: (data: { volume: number; denialRate: number }) => void;
@@ -55,31 +55,9 @@ export const RoiCalculator: React.FC<RoiCalculatorProps> = ({ onOpenAuditModalWi
 
   return (
     <section id="roi-calculator" className="py-8 sm:py-12 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-8">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full neu-glass-pill mb-3">
-            <Calculator className="w-3.5 h-3.5 text-azure-600" />
-            <span className="text-xs font-bold uppercase tracking-wider text-azure-600">
-              Interactive Practice Revenue Simulator
-            </span>
-          </div>
-
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-navy tracking-tight mb-3">
-            Calculate Your Practice's <br className="hidden sm:inline" />
-            <span className="text-azure-600">
-              Hidden Revenue Recovery
-            </span>
-          </h2>
-
-          <p className="text-xs sm:text-sm text-slate-600 font-normal">
-            Adjust your monthly billing volume and current denial rate to see how much stalled cash flow EHCS can recover for your healthcare practice every year.
-          </p>
-        </div>
-
+      <div className="wrap">
         {/* 2-Column Spatial Clay + VisionOS Midnight Container */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch max-w-6xl mx-auto">
           
           {/* Controls Column (Left) */}
           <div className="lg:col-span-6 p-6 sm:p-7 rounded-3xl spatial-stage flex flex-col justify-between">

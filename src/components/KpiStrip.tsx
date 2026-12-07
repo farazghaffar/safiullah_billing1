@@ -1,5 +1,5 @@
 import React from 'react';
-import { Layers } from 'lucide-react';
+import { Layers } from './icons';
 import { EHR_PLATFORMS } from '../data/billingData';
 
 // The headline figures now sit in the hero, so this strip only carries the
@@ -7,10 +7,10 @@ import { EHR_PLATFORMS } from '../data/billingData';
 export const KpiStrip: React.FC = () => {
   return (
     <section className="bg-white border-b border-frost-300">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-8">
+      <div className="wrap py-5 flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-8">
         <div className="flex items-center gap-2.5 shrink-0">
           <span className="w-9 h-9 rounded-xl spatial-icon flex items-center justify-center text-azure-600 shrink-0">
-            <Layers className="w-4 h-4" />
+            <Layers className="w-4 h-4" weight="duotone" />
           </span>
           <div>
             <h2 className="font-sans text-[13px] font-semibold text-navy tracking-normal">

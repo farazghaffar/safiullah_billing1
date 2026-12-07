@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Phone, Menu, X, ShieldCheck, ArrowRight } from 'lucide-react';
+import { Phone, Menu, X, ShieldCheck, ArrowRight } from './icons';
 import { COMPANY_INFO } from '../data/billingData';
 import { PAGES, PageId, pageHref } from '../router';
 import { LogoMark } from './Logo';
@@ -31,7 +31,7 @@ export const Navbar: React.FC<NavbarProps> = ({ page, onOpenAuditModal }) => {
     <>
       {/* Utility strip: scrolls away with the page, the menu bar below stays */}
       <div className="hidden md:block bg-navy-950 text-slate-300 text-xs">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8 h-9 flex items-center justify-between gap-6">
+        <div className="wrap h-9 flex items-center justify-between gap-6">
           <p className="flex items-center gap-2 min-w-0">
             <ShieldCheck className="w-3.5 h-3.5 text-sun-400 shrink-0" />
             <span className="truncate">HIPAA-compliant billing &middot; AAPC-certified coders</span>
@@ -45,7 +45,7 @@ export const Navbar: React.FC<NavbarProps> = ({ page, onOpenAuditModal }) => {
 
       <header className="sticky top-0 z-50 bg-frost-50 border-b border-frost-300">
         <nav
-          className="max-w-7xl mx-auto h-16 px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-3"
+          className="wrap h-16 flex items-center justify-between gap-3"
           aria-label="Main"
         >
           <a href={pageHref('home')} className="flex items-center gap-2.5 shrink-0 min-w-0" aria-label={`${COMPANY_INFO.name} home`}>
@@ -119,7 +119,7 @@ export const Navbar: React.FC<NavbarProps> = ({ page, onOpenAuditModal }) => {
             id="mobile-menu"
             className="lg:hidden absolute top-full inset-x-0 border-t border-b border-frost-300 bg-frost-50 shadow-lift max-h-[calc(100vh-4rem)] overflow-y-auto"
           >
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-3 grid grid-cols-1 sm:grid-cols-2 gap-1 text-sm font-medium text-navy">
+            <div className="wrap py-3 grid grid-cols-1 sm:grid-cols-2 gap-1 text-sm font-medium text-navy">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.id}

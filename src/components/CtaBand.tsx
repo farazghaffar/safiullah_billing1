@@ -1,7 +1,8 @@
 import React from 'react';
-import { ArrowRight, Phone } from 'lucide-react';
+import { ArrowRight, Phone } from './icons';
 import { COMPANY_INFO } from '../data/billingData';
 import { BackgroundVideo } from './BackgroundVideo';
+import { Ecg } from './Ecg';
 
 interface CtaBandProps {
   onOpenAuditModal: () => void;
@@ -9,8 +10,8 @@ interface CtaBandProps {
 
 export const CtaBand: React.FC<CtaBandProps> = ({ onOpenAuditModal }) => {
   return (
-    <section className="px-4 sm:px-6 lg:px-8 pb-10 sm:pb-14">
-      <div className="relative isolate overflow-hidden max-w-7xl mx-auto rounded-3xl bg-navy-900 text-white">
+    <section className="wrap pb-10 sm:pb-14">
+      <div className="relative isolate overflow-hidden rounded-3xl bg-navy-900 text-white">
         <BackgroundVideo
           src="/videos/doctor-laptop.mp4"
           poster="/videos/doctor-laptop.jpg"
@@ -30,22 +31,23 @@ export const CtaBand: React.FC<CtaBandProps> = ({ onOpenAuditModal }) => {
             <p className="text-sm text-slate-200">
               A free audit of your aging A/R, denials and coding, delivered in 48 hours. No obligation.
             </p>
+            <Ecg className="mt-4 h-5 w-40 text-sun-300" />
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
             <button
               type="button"
               onClick={onOpenAuditModal}
-              className="px-5 py-3 rounded-xl btn-accent font-semibold text-sm flex items-center justify-center gap-2"
+              className="group px-5 py-3 rounded-xl btn-accent font-semibold text-sm flex items-center justify-center gap-2"
             >
               <span>Request free audit</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 nudge" weight="bold" />
             </button>
             <a
               href={`tel:${COMPANY_INFO.phone.replace(/[^0-9+]/g, '')}`}
               className="px-5 py-3 rounded-xl border border-white/35 hover:bg-white/10 font-semibold text-sm flex items-center justify-center gap-2 transition-colors"
             >
-              <Phone className="w-4 h-4 text-sun-300" />
+              <Phone className="w-4 h-4 text-sun-300" weight="fill" />
               <span>{COMPANY_INFO.phoneDisplay}</span>
             </a>
           </div>

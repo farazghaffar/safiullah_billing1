@@ -1,7 +1,15 @@
 import React, { useState } from 'react';
 import { Modal } from './Modal';
-import { DollarSign, ShieldCheck, TrendingUp, CheckCircle2, ArrowRight, X, ChevronRight } from 'lucide-react';
+import { DollarSign, ShieldCheck, TrendingUp, CheckCircle2, ArrowRight, X, ChevronRight } from './icons';
 import { PILLARS, PillarItem } from '../data/billingData';
+import { CardPhoto } from './CardPhoto';
+import { CountUp } from './CountUp';
+
+const PILLAR_PHOTOS: Record<string, string> = {
+  'pillar-cost-saving': 'receipts',
+  'pillar-360-solutions': 'colleagues',
+  'pillar-guaranteed-results': 'charts',
+};
 
 interface PillarsSectionProps {
   onOpenAuditModal: () => void;
@@ -21,50 +29,29 @@ export const PillarsSection: React.FC<PillarsSectionProps> = ({ onOpenAuditModal
 
   return (
     <section id="why-ehcs" className="py-8 sm:py-12 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="wrap">
         
-        {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-8">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full neu-glass-pill mb-3">
-            <span className="text-xs font-bold uppercase tracking-wider text-azure-600">
-              Why Choose Elite Health Care Services (EHCS)
-            </span>
-          </div>
-          
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-navy tracking-tight mb-4">
-            We Are Your Dedicated <br className="hidden sm:inline" />
-            <span className="text-azure-600">
-              Billing &amp; RCM Specialists
-            </span>
-          </h2>
-          
-          <p className="text-xs sm:text-sm text-slate-600 leading-relaxed font-normal">
-            We combine modern healthcare billing intelligence with genuine human attention, ensuring each decision protects your practice's cash flow and patient relationships.
-          </p>
-        </div>
-
         {/* 3 Core Pillar Cards with Tactile Spatial Clay Extrusion */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 lg:gap-5 mb-6">
           {PILLARS.map((pillar) => {
             const IconComponent = getIcon(pillar.iconName);
             return (
               <div
                 key={pillar.id}
                 onClick={() => setSelectedPillar(pillar)}
-                className="p-5 rounded-2xl spatial-card flex flex-col justify-between cursor-pointer group"
+                className="spatial-card overflow-hidden flex flex-col cursor-pointer group"
               >
-                <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <div className="w-12 h-12 rounded-2xl spatial-icon p-0.5 flex items-center justify-center">
-                      <div className="w-full h-full bg-azure-600 rounded-[14px] flex items-center justify-center text-white">
-                        <IconComponent className="w-6 h-6" />
-                      </div>
-                    </div>
-                    <span className="text-sm font-bold text-slate-400 font-mono spatial-pill px-2.5 py-1 rounded-full">
-                      Pillar {pillar.number}
-                    </span>
-                  </div>
+                <CardPhoto name={PILLAR_PHOTOS[pillar.id] ?? 'colleagues'} index={Number(pillar.number)} className="aspect-[16/7]">
+                  <span className="absolute left-4 bottom-4 w-11 h-11 rounded-xl bg-white text-azure-600 flex items-center justify-center shadow-card">
+                    <IconComponent className="w-6 h-6" weight="duotone" />
+                  </span>
+                  <span className="absolute right-4 bottom-4 text-[11px] font-mono font-semibold text-white/90">
+                    Pillar {pillar.number}
+                  </span>
+                </CardPhoto>
 
+                <div className="p-5 flex flex-col flex-1">
+                <div>
                   <h3 className="text-xl font-bold text-navy tracking-tight mb-1.5">
                     {pillar.title}
                   </h3>
@@ -81,7 +68,7 @@ export const PillarsSection: React.FC<PillarsSectionProps> = ({ onOpenAuditModal
                   <div className="space-y-2 mb-6 p-3 rounded-2xl spatial-inset">
                     {pillar.bulletPoints.map((point, pIdx) => (
                       <div key={pIdx} className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-mint-500 shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-mint-500 shrink-0 mt-0.5" weight="fill" />
                         <span className="text-xs text-slate-700 leading-snug">
                           {point}
                         </span>
@@ -91,9 +78,9 @@ export const PillarsSection: React.FC<PillarsSectionProps> = ({ onOpenAuditModal
                 </div>
 
                 {/* Bottom Highlight Stat with Raised Pill */}
-                <div className="pt-4 border-t border-slate-200/60 flex items-center justify-between">
+                <div className="mt-auto pt-4 border-t border-slate-200/60 flex items-center justify-between">
                   <div className="p-2 rounded-xl spatial-pill">
-                    <span className="text-xl font-bold text-navy block leading-none">{pillar.stat}</span>
+                    <CountUp value={pillar.stat} className="text-xl font-bold text-navy block leading-none" />
                     <p className="text-[11px] font-semibold text-slate-500 mt-0.5">{pillar.statLabel}</p>
                   </div>
 
@@ -107,8 +94,9 @@ export const PillarsSection: React.FC<PillarsSectionProps> = ({ onOpenAuditModal
                     aria-label={`View full details of ${pillar.title}`}
                   >
                     <span>Details</span>
-                    <ChevronRight className="w-3.5 h-3.5" />
+                    <ChevronRight className="w-3.5 h-3.5 nudge" weight="bold" />
                   </button>
+                </div>
                 </div>
               </div>
             );
